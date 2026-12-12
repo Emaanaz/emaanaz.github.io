@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Sande portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a data and automation analyst, with work experience, education, skills and projects. Each project card opens a live demo that runs in the page: a payout calculator, a report automation flow, a case dashboard, in-browser encryption, a file sender and a mail generator. Clean white and black layout with a drawn data pipeline illustration and one yellow highlight. Also known as a resume site or developer portfolio.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%23111%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial,Helvetica,sans-serif%27 font-size=%2727%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EAS%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A personal portfolio website for a data and automation analyst, with featured project pages that each hold a working replica of the tool: a partner payout portal and a report automation flow designer you can click through. Also shows experience, education, skills and more projects with case studies and live demos. Clean white layout with a drawn data pipeline illustration and one yellow highlight. Also known as a resume site or developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,14 +27,112 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12
 <body>
 
 <style>
+.pv{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:620px;background:#f4f6f5;color:#14201d;font-size:14.5px;text-align:left}
+.pv aside{background:#0d4f45;color:#e6f2ef;padding:16px 12px;display:flex;flex-direction:column;gap:3px}
+.pv .logo{font-weight:700;font-size:20px;padding:4px 10px 16px;display:flex;align-items:center;gap:9px;color:#fff}.pv .logo i{width:28px;height:28px;border-radius:8px;background:#7be0c3;display:grid;place-items:center;color:#0b2e28;font-style:normal;font-size:15px}
+.pv .ni{background:none;border:0;color:#d3e8e2;justify-content:flex-start;border-radius:8px;min-height:42px;padding:0 12px;font-weight:500;width:100%}.pv .ni.on{background:#7be0c3;color:#0b2e28}.pv .ni:hover:not(.on){background:rgba(255,255,255,.09)}
+.pv .ni small{margin-left:auto;font-size:13px;font-weight:600;opacity:.85}
+.pv .who{margin-top:auto;padding:14px 10px 2px;font-size:13px;color:#a9cfc6;border-top:1px solid rgba(255,255,255,.12)}
+.pv .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid #dfe5e3}.pv .top h4{margin:0;font-size:20px;font-weight:600}
+.pv .bd{padding:18px}
+.pv .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:14px}.pv .tile{background:#fff;border:1px solid #dfe5e3;border-radius:10px;padding:12px 14px}.pv .tile b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.pv .tile span{font-size:13px;color:#5c6b67}
+.pv .panel{background:#fff;border:1px solid #dfe5e3;border-radius:10px;padding:16px;margin-bottom:14px}.pv .panel h5{margin:0 0 12px;font-size:16px;font-weight:600}
+.pv button.p{background:#0d4f45;border-color:#0d4f45;color:#fff}.pv button.g{background:#fff;color:#0d4f45;border-color:#0d4f45}
+.pv th{color:#5c6b67}.pv td,.pv th{border-color:#e3e9e7}.pv .bar i{background:#0d4f45}.pv .bar i.y{background:#16a085;border:0}
+.pv .chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:#e0f3ed;color:#0d4f45;font-weight:600}.pv .chip.w{background:#fff1c7;color:#6e5100}.pv .chip.q{background:#eef1f0;color:#5c6b67}
+.pv .prog{height:10px;border-radius:999px;background:#e3e9e7;overflow:hidden;margin:12px 0 8px}.pv .prog i{display:block;height:100%;background:#16a085;width:0;transition:width .12s}
+.pv .stp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pv .stp span{padding:6px 12px;border-radius:999px;background:#e8eeec;color:#5c6b67;font-size:13px;font-weight:600}.pv .stp span.d{background:#0d4f45;color:#fff}
+.pv .file{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px dashed #b9c7c3;border-radius:10px;margin-bottom:10px;background:#fff}.pv .file.ok{border-style:solid;border-color:#16a085;background:#f3fbf8}.pv .file b{display:block}.pv .file .chip{margin-left:auto}
+.pv .fi{width:38px;height:44px;border-radius:6px;background:#1d6f42;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.pv .ok2{color:#0b7a3b;font-weight:600}
+.pv .warn{background:#fff6dc;border:1px solid #f0d78a;border-radius:10px;padding:10px 14px;margin-bottom:14px;color:#5c4400}
+.pv .pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px;color:#5c6b67}.pv .pager button{min-height:36px;padding:0 12px}
+.pv input,.pv select{background:#fff;color:#14201d;border-color:#cdd7d4}.pv .gin{width:90px;min-height:36px;padding:4px 8px;text-align:right}
+.pv details{background:#fff;border:1px solid #dfe5e3;border-radius:10px;margin-bottom:10px}.pv summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:600;min-height:44px}.pv summary span{font-weight:400;color:#5c6b67;font-size:13.5px}
+.pv details details{margin:0 14px 12px;border-color:#e8eeec}.pv details .scroll{padding:0 14px 12px}
+.pv .mailp{border:1px solid #dfe5e3;border-radius:10px;overflow:hidden;background:#fff}.pv .mh2{background:#f4f6f5;padding:12px 16px;font-size:13.5px;border-bottom:1px solid #dfe5e3;display:grid;gap:3px}.pv .mh2 b{display:inline-block;width:62px;color:#5c6b67;font-weight:500}
+.pv .mbody{padding:16px}.pv .mbody dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0;font-size:14px}.pv .mbody dt{color:#5c6b67}.pv .mbody dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.pv .lnk{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:#0d4f45;color:#fff;font-weight:600}
+.pv tr.click{cursor:pointer}.pv tr.click:hover td{background:#f4f6f5}.pv tr.sel td{background:#e0f3ed}
+@media(max-width:720px){.pv{grid-template-columns:1fr}.pv aside{flex-direction:row;flex-wrap:wrap;gap:4px}.pv .logo{width:100%;padding-bottom:6px}.pv .ni{width:auto;min-height:38px}.pv .ni small{margin-left:6px}.pv .who{display:none}}
+
+.pvl{min-height:620px;display:grid;place-items:center;background:#0d4f45;padding:30px 16px;text-align:left}.pvlc{background:#fff;color:#14201d;border-radius:16px;padding:28px;width:min(100%,380px)}.pvlc .logo{font-weight:700;font-size:24px;display:flex;align-items:center;gap:10px;color:#0d4f45}.pvlc .logo i{width:32px;height:32px;border-radius:9px;background:#7be0c3;display:grid;place-items:center;color:#0b2e28;font-style:normal}.pvlc label{display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:12px}.pvlc input{background:#fff;color:#14201d;border-color:#cdd7d4}.pvlc button.p{background:#0d4f45;border-color:#0d4f45;color:#fff;border-radius:10px}
+.pst{background:#fff;border:1px solid #dfe5e3;border-radius:12px;overflow:hidden}.psh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #dfe5e3;background:#f7faf9}.psh .logo{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}.psh .logo i{width:26px;height:26px;border-radius:7px;background:#7be0c3;display:grid;place-items:center;color:#0b2e28;font-style:normal;font-size:14px}.psb{padding:18px}
+.rb{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:640px;background:#f5f7fb;color:#111827;font-size:14.5px;text-align:left}
+.rb aside{background:#fff;border-right:1px solid #e3e7ef;padding:14px 10px;display:flex;flex-direction:column;gap:3px}
+.rb .logo{font-weight:700;font-size:19px;padding:4px 10px 14px;display:flex;gap:9px;align-items:center}.rb .logo i{width:28px;height:28px;border-radius:50%;background:#0b62d6;display:block;box-shadow:inset 0 0 0 8px #cfe0fb}
+.rb .ni{background:none;border:0;color:#374151;justify-content:flex-start;border-radius:8px;min-height:42px;padding:0 12px;font-weight:500;width:100%}.rb .ni.on{background:#e8f0fd;color:#0b62d6}.rb .ni:hover:not(.on){background:#f3f4f6}
+.rb .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 18px;background:#fff;border-bottom:1px solid #e3e7ef}.rb .crumb{font-size:13.5px;color:#6b7280}.rb .top h4{margin:2px 0 0;font-size:20px;font-weight:600}
+.rb .bd{padding:18px}
+.rb button.p{background:#0b62d6;border-color:#0b62d6;color:#fff;border-radius:8px}.rb button.g{background:#fff;color:#0b62d6;border-color:#c7d5ef;border-radius:8px}
+.rb .ed{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.rb .canvas{display:flex;flex-direction:column;align-items:center;padding:8px 0}
+.rb .act{width:min(100%,440px);background:#fff;border:1px solid #d6dce8;border-radius:10px;display:flex;gap:12px;align-items:center;padding:10px 12px;text-align:left;color:#111827;font-weight:400;min-height:60px;justify-content:flex-start}
+.rb .act:hover{border-color:#9db8ea}.rb .act.sel{border-color:#0b62d6;box-shadow:0 0 0 2px rgba(11,98,214,.2)}
+.rb .ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.rb .tx{flex:1;min-width:0}.rb .tx b{display:block;font-weight:600}.rb .tx small{color:#6b7280;font-size:13px}
+.rb .stt{font-size:13px;font-weight:600;white-space:nowrap;color:#9ca3af}.rb .act.run .stt{color:#0b62d6}.rb .act.ok .stt{color:#0b7a3b}.rb .act.run{border-color:#0b62d6}
+.rb .con{width:2px;height:22px;background:#b9c3d6;position:relative}.rb .con::after{content:"";position:absolute;bottom:-2px;left:-4px;border:5px solid transparent;border-top-color:#b9c3d6;border-bottom:0}
+.rb .cfg{background:#fff;border:1px solid #d6dce8;border-radius:10px;padding:16px}.rb .cfg h5{margin:0 0 4px;font-size:16px;font-weight:600}.rb .cfg .ap{font-size:13px;color:#6b7280;margin-bottom:14px}
+.rb .cfg label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:12px;color:#374151}.rb input,.rb select{background:#fff;color:#111827;border-color:#d1d5db;border-radius:8px}
+.rb .log{background:#0f172a;color:#d1e7ff;height:170px;margin-top:16px}
+.rb .done{background:#e7f6ec;border:1px solid #b6e2c4;color:#0b5a2b;border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:600}
+.rb .fcard{background:#fff;border:1px solid #d6dce8;border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-bottom:12px}.rb .fcard b{font-size:17px}.rb .fcard .small{display:block;margin-top:2px}
+.rb .sw{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:44px}.rb .sw input{appearance:none;width:40px;min-height:22px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;border:0;padding:0;cursor:pointer;transition:background .2s}.rb .sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}.rb .sw input:checked{background:#0b62d6}.rb .sw input:checked::after{left:21px}
+.rb .pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;font-weight:600;background:#e7f6ec;color:#0b5a2b}.rb .pill.m{background:#e8f0fd;color:#0b62d6}
+.rb th{color:#6b7280}.rb td,.rb th{border-color:#e5e7eb}
+@media(max-width:900px){.rb .ed{grid-template-columns:1fr}}
+@media(max-width:720px){.rb{grid-template-columns:1fr}.rb aside{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #e3e7ef}.rb .logo{width:100%;padding-bottom:6px}.rb .ni{width:auto}}
+</style>
+
+<style>
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-nav b{font-weight:700;font-size:18px;margin-right:auto}nav .links{display:flex;gap:18px;overflow-x:auto}nav .links a{text-decoration:none;font-weight:500;white-space:nowrap;padding:8px 0}
+nav .me{font-weight:700;font-size:18px;margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .me i{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+nav .links{display:flex;gap:18px;overflow-x:auto}nav .links a{text-decoration:none;font-weight:500;white-space:nowrap;padding:8px 0}
 nav .links a:hover{text-decoration:underline}
-@media(max-width:560px){nav .wrap{flex-wrap:wrap;gap:4px 16px;padding-block:6px}nav b{width:100%}}
+@media(max-width:600px){nav .wrap{flex-wrap:wrap;gap:4px 16px;padding-block:6px}nav .me{width:100%}}
 </style>
-<nav><div class="wrap"><b>Aman Sande</b><div class="links"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<style>
+a.card{text-decoration:none;color:inherit;transition:transform .2s}a.card:hover{transform:translateY(-3px)}a.card:hover h3{text-decoration:underline}
+.en{background:#f3f6f4;color:#17211b;min-height:600px;font-size:14.5px;text-align:left}
+.en .eh{background:#1d6f42;color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.en .eh b{font-size:19px;margin-right:auto}.en .eh label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}.en .eh select{width:auto;min-height:40px;background:#fff;color:#17211b;border:0}
+.en .eb{padding:18px}
+.en .imps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:14px}
+.en .imp2{background:#fff;border:1.5px dashed #b5c8bc;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}.en .imp2.ok{border-style:solid;border-color:#1d6f42;background:#f1f8f3}.en .imp2 b{font-size:15px}.en .imp2 .small{color:#5d6b62}.en .imp2 .fn{font-size:13.5px;overflow-wrap:anywhere}
+.en button.p{background:#1d6f42;border-color:#1d6f42;color:#fff;border-radius:8px}.en button.g{background:#fff;color:#1d6f42;border-color:#1d6f42;border-radius:8px;min-height:38px;padding:0 14px}
+.en .tabs2{display:flex;gap:4px;border-bottom:1px solid #d3ddd6;margin:16px 0 12px;overflow-x:auto}.en .tabs2 button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#5d6b62;padding:0 12px;min-height:42px;flex:none}.en .tabs2 button.on{color:#1d6f42;border-bottom-color:#1d6f42}
+.en .panel{background:#fff;border:1px solid #d3ddd6;border-radius:10px;padding:14px}.en th,.en td{border-color:#e1e8e3}.en th{color:#5d6b62}.en td.nw{background:#e6f4eb}.en tr.miss td{color:#9a3412;background:#fff4ed}.en .sumr td{font-weight:700}
+.en .msg{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#e6f4eb;color:#14532d;font-weight:600}
+.pbx{background:#eaeaea;color:#252423;text-align:left;font-size:14.5px}.pbx .rep{padding:14px;min-height:540px}.win .pbi .kp b{color:#a6192e!important}
+.pbx .pt{display:flex;gap:2px;background:#f3f2f1;border-top:1px solid #d6d6d6;padding:0 10px;overflow-x:auto;align-items:stretch}.pbx .pt button{background:none;border:0;border-radius:0;color:#605e5c;min-height:42px;padding:0 16px;font-weight:500;border-bottom:3px solid transparent;flex:none}.pbx .pt button.on{color:#252423;background:#fff;border-bottom-color:#a6192e}.pbx .pt span{margin-left:auto;align-self:center;font-size:13px;color:#605e5c;white-space:nowrap;padding-left:12px}
+.pbx .stg{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:#f6e3e6;color:#7d1022;font-weight:600}.pbx .stg.d{background:#e3f1e7;color:#14532d}
+.tj{background:#16130f;color:#efe9df;min-height:620px;font-size:14.5px;text-align:left;display:grid;grid-template-columns:200px minmax(0,1fr);color-scheme:dark}
+.tj aside{background:#1f1a14;padding:16px 12px;display:flex;flex-direction:column;gap:3px;border-right:1px solid #2e271e}
+.tj .logo{font-weight:700;font-size:20px;padding:4px 10px 16px;display:flex;gap:9px;align-items:center;color:#f3d27a}.tj .logo i{width:28px;height:28px;border-radius:7px;border:3px solid #c9a227;display:grid;place-items:center}.tj .logo i::after{content:"";width:8px;height:8px;border-radius:50%;background:#c9a227}
+.tj .ni{background:none;border:0;color:#cfc6b8;justify-content:flex-start;border-radius:8px;min-height:42px;padding:0 12px;font-weight:500;width:100%}.tj .ni.on{background:#c9a227;color:#1b1610}.tj .ni:hover:not(.on){background:#2a241c}.tj .ni small{margin-left:auto;font-size:13px;opacity:.8}
+.tj .meter{margin-top:auto;padding:12px 10px 2px;font-size:13px;color:#a89f90}.tj .meter div{height:6px;border-radius:999px;background:#2e271e;margin-top:6px;overflow:hidden}.tj .meter i{display:block;height:100%;background:#c9a227}
+.tj .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid #2e271e}.tj input,.tj select{background:#221d16;border-color:#3a3226;color:#efe9df}.tj .top input{flex:1 1 180px;width:auto}
+.tj button.p,.tj label.p{background:#c9a227;border:1.5px solid #c9a227;color:#1b1610;border-radius:8px}.tj button.g{background:transparent;color:#f3d27a;border-color:#6b5a33;border-radius:8px}
+.tj label.p{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}.tj label.p:focus-within{outline:3px solid #f3d27a;outline-offset:2px}
+.tj .bd{padding:18px}.tj .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tj .fc{background:#221d16;border:1px solid #3a3226;border-radius:12px;padding:0;overflow:hidden;color:#efe9df;display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;font-weight:400;text-align:left}.tj .fc:hover{border-color:#6b5a33}.tj .fc.sel{border-color:#c9a227;box-shadow:0 0 0 2px rgba(201,162,39,.35)}
+.tj .thb{height:88px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#1b1610}.tj .fc .n{padding:8px 10px 0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tj .fc small{padding:0 10px 10px;color:#a89f90;font-size:13px}
+.tj .det{margin-top:16px;background:#1f1a14;border:1px solid #3a3226;border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.tj .pv2{background:#0f0d0a;border-radius:10px;min-height:190px;display:grid;place-items:center;overflow:hidden;padding:10px;color:#a89f90;text-align:center}.tj .pv2 img,.tj .pv2 video{max-width:100%;max-height:260px;border-radius:6px}.tj .pv2 pre{white-space:pre-wrap;text-align:left;color:#efe9df;margin:0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.tj .cipher{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0f0d0a;color:#8fd19e;border-radius:10px;padding:10px;overflow-wrap:anywhere;max-height:110px;overflow:hidden;margin:6px 0 12px}
+.tj .chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:#3a3017;color:#f3d27a;font-weight:600}
+.tj .lock{grid-column:1/-1;display:grid;place-items:center;padding:40px 16px}.tj .lockc{background:#1f1a14;border:1px solid #3a3226;border-radius:16px;padding:28px;width:min(100%,380px);text-align:center}.tj .lockc .safe{width:84px;height:84px;margin:0 auto 14px;border-radius:16px;border:5px solid #c9a227;display:grid;place-items:center}.tj .lockc .safe i{width:30px;height:30px;border-radius:50%;border:4px solid #c9a227}
+.tj .err{color:#ffb4a8;min-height:22px;margin:8px 0 0;font-size:14px}
+.tj .lk{background:#221d16;border:1px solid #3a3226;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.tj .lk code{color:#f3d27a}
+@media(max-width:720px){.tj{grid-template-columns:1fr}.tj aside{flex-direction:row;flex-wrap:wrap;border-right:0}.tj .logo{width:100%;padding-bottom:6px}.tj .ni{width:auto}.tj .meter{display:none}.tj .det{grid-template-columns:1fr}}
+.dnw{background:#fff;color:#111;padding:18px;text-align:left;min-height:560px}
+</style>
 
+<nav><div class="wrap"><a class="me" href="#top"><i>AS</i>Aman Sande</a><div class="links"><a href="#payvora">Payvora</a><a href="#reportbot">ReportBot</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#contact">Contact</a></div></div></nav>
+
+<div id="home">
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}.hero .role{font-size:clamp(19px,2vw,23px);font-weight:500;margin:14px 0 16px}
@@ -46,12 +145,12 @@ nav .links a:hover{text-decoration:underline}
 .gear{transform-origin:300px 250px;animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.art{aspect-ratio:1.5}}
 </style>
-<header class="band"><div class="wrap hero">
+<header class="band" id="top"><div class="wrap hero">
   <div>
     <h1>Aman Sande</h1>
     <div class="role">Operational Analyst · Data &amp; automation</div>
     <p>I build Power BI and Excel dashboards, VBA and Python automations, and small web tools that take manual reporting and payout work down from hours to minutes. Based in Mumbai, working at Aditya Birla Capital Digital.</p>
-    <div class="cta"><a class="btn" href="#projects">Run the project demos</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="cta"><a class="btn" href="#payvora">See Payvora</a><a class="btn ghost" href="#reportbot">See ReportBot</a></div>
     <div class="figs">
       <div><strong>&lt; 5 min</strong><span>daily LOB reporting, down from 6–8 hours</span></div>
       <div><strong>500+</strong><span>partners paid per payout cycle</span></div>
@@ -114,7 +213,90 @@ nav .links a:hover{text-decoration:underline}
     </svg>
   </div>
 </div></header>
+<style>
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center;padding:40px 0;border-top:1.5px solid var(--ink)}
+.fr.flip .fv{order:-1}
+.fr h3{font-size:clamp(36px,5vw,52px);margin:12px 0 8px;letter-spacing:-.01em}.lead{font-size:clamp(18px,2vw,21px);font-weight:500;margin:0 0 10px;line-height:1.35}
+.fr p{color:var(--mute);max-width:56ch}
+.fm{display:flex;flex-wrap:wrap;gap:14px 30px;margin:20px 0 24px}.fm b{display:block;font-size:30px;font-weight:600;line-height:1.1}.fm span{font-size:14px;color:var(--mute)}
+.fv{display:block;border-radius:18px;background:var(--plane);padding:clamp(14px,3vw,34px);text-decoration:none;transition:transform .25s}.fv:hover{transform:translateY(-4px)}
+.win{--ink:#111;--bg:#fff;--mute:#5b5b57;--line:#d5d8d6;--soft:#f0f2f1;--plane:#dfe3e1;--ok:#0b7a3b;color-scheme:light;border-radius:12px;overflow:hidden;background:#fff;color:#111;box-shadow:0 22px 50px rgba(0,0,0,.18);border:1px solid #c9ccca}
+.wbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#ebedec;border-bottom:1px solid #d6d9d7;font-size:13px;color:#555}.wbar i{width:11px;height:11px;border-radius:50%;background:#cfd2d0;display:block}.wbar span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 12px;flex:1;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini{display:grid;grid-template-columns:64px minmax(0,1fr);min-height:260px;font-size:13px}
+.pvm{background:#f4f6f5}.pvm .ms{background:#0d4f45;padding:12px 10px;display:flex;flex-direction:column;gap:8px}.pvm .ms i{display:block;height:8px;border-radius:4px;background:#3c7d71}.pvm .ms i:first-child{width:24px;height:24px;border-radius:7px;background:#7be0c3;margin-bottom:8px}
+.mc{padding:14px}.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.mt div{background:#fff;border:1px solid #dfe5e3;border-radius:8px;padding:8px 10px;color:#5c6b67}.mt b{display:block;color:#14201d;font-size:18px}
+.mb{background:#fff;border:1px solid #dfe5e3;border-radius:8px;padding:12px}.mb div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:7px;color:#5c6b67}.mb i{display:block;height:14px;border-radius:3px;background:#0d4f45}
+.rbm{grid-template-columns:1fr;background:#f5f7fb;padding:18px 14px;justify-items:center;align-content:center}
+.rbm .r{width:min(100%,330px);background:#fff;border:1px solid #dbe1ec;border-radius:8px;display:flex;gap:10px;align-items:center;padding:8px 10px;color:#111827}.rbm .r i{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:12px;flex:none}.rbm .r em{margin-left:auto;color:#0b7a3b;font-style:normal;font-weight:600;white-space:nowrap}.rbm .c{width:2px;height:12px;background:#b9c3d6}
+@media(max-width:860px){.fr{grid-template-columns:1fr}.fr.flip .fv{order:0}}
+</style>
+<section id="featured" class="band"><div class="wrap">
+  <h2 style="margin-bottom:6px">Featured work</h2>
+  <p style="color:var(--mute);margin:0 0 20px">Two tools I built that the team runs on every day. Each has a full case study and a working replica you can click through.</p>
+  <article class="fr">
+    <div>
+      <span class="st live">In use at work</span>
+      <h3>Payvora</h3>
+      <p class="lead">RP channel payout portal that replaced a paid outside vendor.</p>
+      <p>Calculates disbursement, payout and revenue for every RP partner across LOBs and hierarchy levels, then mails each partner their own statement with a link.</p>
+      <div class="fm"><div><b>&lt; 5 min</b><span>per cycle, was 3–4 hours</span></div><div><b>500+</b><span>partners every cycle</span></div><div><b>10+</b><span>payout grids</span></div></div>
+      <a class="btn" href="#payvora">Open case study and live app</a>
+    </div>
+    <a class="fv" href="#payvora" aria-label="Open Payvora">
+      <div class="win"><div class="wbar"><i></i><i></i><i></i><span>Payvora · Dashboard</span></div>
+      <div class="mini pvm"><div class="ms"><i></i><i></i><i></i><i></i><i></i></div><div class="mc"><div class="mt"><div><b>520</b>partners</div><div><b>16</b>grid slabs</div><div><b>520/520</b>mailed</div></div>
+      <div class="mb"><div>BL<i style="width:92%"></i></div><div>DL<i style="width:64%;background:#16a085"></i></div><div>Hybrid<i style="width:78%"></i></div><div>STUL<i style="width:46%;background:#16a085"></i></div></div></div></div></div>
+    </a>
+  </article>
+  <article class="fr flip">
+    <div>
+      <span class="st live">In use at work</span>
+      <h3>ReportBot</h3>
+      <p class="lead">My own Power Automate-style flow tool for daily reports.</p>
+      <p>Reads the day's report mails in Outlook, files the data, refreshes the Excel dashboards, runs their macros and mails every LOB its report — on a schedule, with no clicks.</p>
+      <div class="fm"><div><b>&lt; 5 min</b><span>per run, was 6–8 hours</span></div><div><b>5–10</b><span>LOBs mailed</span></div><div><b>0</b><span>clicks needed</span></div></div>
+      <a class="btn" href="#reportbot">Open case study and live app</a>
+    </div>
+    <a class="fv" href="#reportbot" aria-label="Open ReportBot">
+      <div class="win"><div class="wbar"><i></i><i></i><i></i><span>ReportBot · Email Report</span></div>
+      <div class="mini rbm"><div class="r"><i style="background:#6b4fbb">S</i>Every day at 09:30<em>Done</em></div><div class="c"></div><div class="r"><i style="background:#0a64c2">O</i>Get today's report mails<em>9s</em></div><div class="c"></div><div class="r"><i style="background:#1d6f42">X</i>Refresh case dashboard<em>52s</em></div><div class="c"></div><div class="r"><i style="background:#1d6f42">X</i>Run dashboard macros<em>1m 14s</em></div><div class="c"></div><div class="r"><i style="background:#4b5563">↻</i>Send each LOB its report<em>7/7</em></div></div></div>
+    </a>
+  </article>
+</div></section>
 
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--bg);border:1.5px solid var(--ink);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:22px}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--plane)}
+.card .res{font-weight:600;font-size:15px}.card .go{margin-top:auto;align-self:flex-start}
+.thumb{height:120px;border-radius:10px;background:var(--plane);display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.minor{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.minor div{border-top:1.5px solid var(--ink);padding-top:12px}.minor b{display:block}.minor span{font-size:14px;color:var(--mute)}
+</style>
+<section id="projects" class="band"><div class="wrap">
+  <h2 style="margin-bottom:10px">More projects</h2>
+  <p style="color:var(--mute);margin:0 0 28px;max-width:70ch">More tools from work and my own builds. Open the case study for the problem, how it works and the result, or run the live demo.</p>
+  <div class="pgrid" id="pgrid"></div>
+  <h3 class="sub">More automations at work</h3>
+  <div class="minor">
+    <div><b>LitmusWorld report download</b><span>Logs in through Edge three times a day, requests the Inbox response report and saves the latest file to Downloads.</span></div>
+    <div><b>HFL SUD &amp; S2S call-back mailers</b><span>Excel macros that mail sanctioned-not-disbursed cases and urgent call-back leads LOB-wise — To L1, CC L2, with a preview before sending.</span></div>
+    <div><b>Leads vs ARC report</b><span>Built from the Salesforce leads report and mailed out every alternate day.</span></div>
+    <div><b>OPS CASES dashboard</b><span>Salesforce dashboard of call-centre cases by nature, top and bottom sub-types, and LOB.</span></div>
+    <div><b>ABCD case dashboard</b><span>Excel dashboard for agent-wise daily, FTD and MTD case reporting, with an email macro.</span></div>
+  </div>
+  <h3 class="sub">Side &amp; academic projects</h3>
+  <div class="minor">
+    <div><b>Mandal member register</b><span>In progress — member and share register website for Kedarnath Samaj Seva Mandal: surname-wise folders, phone login with view/edit rights, share transfers and certificates.</span></div>
+    <div><b>Medical AI Assistant</b><span>Academic project — an AI assistant for medical questions.</span></div>
+    <div><b>Chatify</b><span>Lawyer consulting app built on Java and MySQL.</span></div>
+    <div><b>Dashboard builder</b><span>In progress — upload data, edit charts in the browser, AI assist through the Claude API.</span></div>
+    <div><b>Image to PPT</b><span>In progress — converts images into editable PowerPoint slides, with an admin usage panel.</span></div>
+  </div>
+  <p class="small" style="margin-top:22px">Live demos run on made-up sample data so no company data leaves the office.</p>
+</div></section>
 <style>
 #work{background:var(--soft)}
 .tl{display:grid;gap:0}
@@ -166,41 +348,6 @@ nav .links a:hover{text-decoration:underline}
     </div>
   </div>
 </div></section>
-
-<style>
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.card{background:var(--bg);border:1.5px solid var(--ink);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.card h3{font-size:22px}.card p{margin:0;color:var(--mute);font-size:15.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--plane)}
-.card .res{font-weight:600;font-size:15px}.card .go{margin-top:auto;align-self:flex-start}
-.thumb{height:120px;border-radius:10px;background:var(--plane);display:grid;place-items:center;overflow:hidden}
-.thumb svg{width:100%;height:100%}
-.minor{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
-.minor div{border-top:1.5px solid var(--ink);padding-top:12px}.minor b{display:block}.minor span{font-size:14px;color:var(--mute)}
-</style>
-<section id="projects" class="band"><div class="wrap">
-  <h2 style="margin-bottom:10px">Projects</h2>
-  <p style="color:var(--mute);margin:0 0 28px;max-width:70ch">Real tools I built and use at work, plus my own builds. Open the case study for the problem, how it works and the result, or run the live demo.</p>
-  <div class="pgrid" id="pgrid"></div>
-  <h3 class="sub">More automations at work</h3>
-  <div class="minor">
-    <div><b>LitmusWorld report download</b><span>Logs in through Edge three times a day, requests the Inbox response report and saves the latest file to Downloads.</span></div>
-    <div><b>HFL SUD &amp; S2S call-back mailers</b><span>Excel macros that mail sanctioned-not-disbursed cases and urgent call-back leads LOB-wise — To L1, CC L2, with a preview before sending.</span></div>
-    <div><b>Leads vs ARC report</b><span>Built from the Salesforce leads report and mailed out every alternate day.</span></div>
-    <div><b>OPS CASES dashboard</b><span>Salesforce dashboard of call-centre cases by nature, top and bottom sub-types, and LOB.</span></div>
-    <div><b>ABCD case dashboard</b><span>Excel dashboard for agent-wise daily, FTD and MTD case reporting, with an email macro.</span></div>
-  </div>
-  <h3 class="sub">Side &amp; academic projects</h3>
-  <div class="minor">
-    <div><b>Mandal member register</b><span>In progress — member and share register website for Kedarnath Samaj Seva Mandal: surname-wise folders, phone login with view/edit rights, share transfers and certificates.</span></div>
-    <div><b>Medical AI Assistant</b><span>Academic project — an AI assistant for medical questions.</span></div>
-    <div><b>Chatify</b><span>Lawyer consulting app built on Java and MySQL.</span></div>
-    <div><b>Dashboard builder</b><span>In progress — upload data, edit charts in the browser, AI assist through the Claude API.</span></div>
-    <div><b>Image to PPT</b><span>In progress — converts images into editable PowerPoint slides, with an admin usage panel.</span></div>
-  </div>
-  <p class="small" style="margin-top:22px">Live demos run on made-up sample data so no company data leaves the office.</p>
-</div></section>
-
 <style>
 #skills{background:var(--ink);color:var(--bg)}
 #skills h2{color:var(--bg)}
@@ -217,24 +364,167 @@ nav .links a:hover{text-decoration:underline}
     <div><h3>Working style</h3><ul><li>Data validation &amp; reconciliation</li><li>Stakeholder reporting</li><li>Presentation design</li><li>Turning manual steps into tools</li></ul></div>
   </div>
 </div></section>
-
 <style>
-#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-.cl{display:grid;gap:0}.cl a,.cl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none;font-size:clamp(17px,2vw,20px)}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.cl{display:grid;gap:0;margin-top:26px}.cl>a,.cl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 0;border-top:1.5px solid var(--ink);text-decoration:none;font-size:clamp(17px,2vw,20px)}
 .cl span{color:var(--mute);font-size:15px}.cl a:hover b{text-decoration:underline}
-footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-@media(max-width:760px){#contact .wrap{grid-template-columns:1fr}}
+.emb{background:none;color:var(--ink);border:0;padding:0;min-height:44px;font-size:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;border-radius:6px}
+.emenu{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;padding-top:4px}.emenu[hidden]{display:none}
+.emenu a,.emenu button{justify-content:center;font-size:15px;min-height:44px;border-radius:10px;text-decoration:none}
+.cform{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:14px;position:relative}.cform h3{font-size:24px}
+.cform label{display:grid;gap:5px;font-weight:600;font-size:15px}.cform .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cform textarea{min-height:130px;resize:vertical}.cform .fe{color:#b42318;font-size:14px;font-weight:500}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cst{margin:0;font-weight:600}.cst.ok{color:var(--ok)}.cst.no{color:#b42318}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media(max-width:820px){#contact .wrap{grid-template-columns:1fr}}@media(max-width:520px){.cform .r2{grid-template-columns:1fr}}
 </style>
 <section id="contact" class="band"><div class="wrap">
-  <div><h2 style="margin-bottom:14px">Let's work together</h2><p style="color:var(--mute);margin:0;max-width:48ch">Open to Data Analyst, MIS, Power BI, Power Automate and AI automation roles — in Mumbai, remote or abroad.</p></div>
-  <div class="cl">
-    <div><span>Email</span><b>sandeaman03@gmail.com</b></div>
-    <a href="https://www.linkedin.com/in/Aman-Sande" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/Aman-Sande</b></a>
-    <a href="https://github.com/Emaanaz" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/Emaanaz</b></a>
+  <div>
+    <h2 style="margin-bottom:14px">Let's work together</h2>
+    <p style="color:var(--mute);margin:0;max-width:48ch">Open to Data Analyst, MIS, Power BI, Power Automate and AI automation roles — in Mumbai, remote or abroad. Send a message here, or email me directly.</p>
+    <div class="cl">
+      <div><span>Email</span><button class="emb" id="emb" aria-expanded="false" aria-controls="emenu">sandeaman03@gmail.com</button>
+        <div class="emenu" id="emenu" hidden>
+          <a class="btn" id="egm" href="#" target="_blank" rel="noopener">Write in Gmail</a>
+          <a class="btn ghost" id="emt" href="#">Open mail app</a>
+          <button class="ghost" id="ecp2">Copy address</button>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/Aman-Sande" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/Aman-Sande</b></a>
+      <a href="https://github.com/Emaanaz" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/Emaanaz</b></a>
+    </div>
+  </div>
+  <form class="cform" id="cf" novalidate>
+    <h3>Send me a message</h3>
+    <div class="r2"><label>Your name<input id="fn" autocomplete="name" maxlength="100"><span class="fe" id="fn-e"></span></label><label>Your email<input id="fm" type="email" autocomplete="email" maxlength="150"><span class="fe" id="fm-e"></span></label></div>
+    <label><span>Company <span style="font-weight:400;color:var(--mute)">(optional)</span></span><input id="fc" autocomplete="organization" maxlength="120"></label>
+    <label>Message<textarea id="fx" maxlength="4000" placeholder="Hi Aman, we have a Power BI analyst opening…"></textarea><span class="fe" id="fx-e"></span></label>
+    <label class="hp" aria-hidden="true">Website<input id="fw" tabindex="-1" autocomplete="off"></label>
+    <div class="row" style="margin:0;align-items:center"><button id="fs">Send message</button><p class="cst" id="cst" aria-live="polite"></p></div>
+    <p class="small" style="margin:0">Your name and email are saved only so I can reply to you.</p>
+  </form>
+</div></section>
+</div>
+<style>
+.pview h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.02em;margin:14px 0 12px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;margin-bottom:10px}.back:hover{text-decoration:underline}
+.lead2{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:62ch;margin:0 0 26px}
+.soft{background:var(--soft)}
+.win.big .wbar span{max-width:420px}
+.cs2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}.cs2 h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}.cs2 p{margin:0 0 12px;max-width:62ch}
+.hflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.hs{position:relative;background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;padding:16px}.hs b{display:block;font-size:17px;margin-bottom:4px}.hs span{font-size:15px;color:var(--mute)}
+.hs:last-child{background:var(--y);color:#111;border-color:#111}.hs:last-child span{color:#333}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.fgrid div{background:var(--bg);border-radius:14px;padding:18px;border:1px solid var(--line)}.fgrid b{display:block;font-size:18px;margin-bottom:6px}.fgrid span{color:var(--mute)}
+.nextp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}.nextp a{font-size:clamp(24px,3vw,34px);font-weight:600;text-decoration:none}.nextp a:hover{text-decoration:underline}
+@media(max-width:760px){.cs2{grid-template-columns:1fr}}
+</style>
+
+<main id="v-payvora" class="pview" hidden>
+<section class="band"><div class="wrap">
+  <a class="back" href="#featured">← All work</a><br>
+  <span class="st live">In use at work · Aditya Birla Capital Digital</span>
+  <h1>Payvora</h1>
+  <p class="lead2">The RP channel payout portal I built for Aditya Birla Capital Digital to replace a paid outside vendor. Every cycle, 500+ RP partners are calculated, checked and mailed their statements in under 5 minutes.</p>
+  <div class="imp"><div><b>&lt; 5 min</b><span>per payout cycle, down from 3–4 hours</span></div><div><b>500+</b><span>partners paid every cycle</span></div><div><b>10+</b><span>payout grids and slabs</span></div><div><b>Multiple</b><span>LOBs with hierarchy-wise KPIs</span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="win big"><div class="wbar"><i></i><i></i><i></i><span>Payvora · Nov 2026 cycle</span></div><div id="app-payvora"></div></div>
+  <p class="small" style="margin-top:12px">Working replica on sample data — 520 made-up partners. Sign in, then go in order: Upload data → Payout run → Statements &amp; mail → View full statement. Hierarchy, Payout grids and the Activity log are there too.</p>
+</div></section>
+<section class="band soft"><div class="wrap cs2">
+  <div><h2>The problem</h2><p>RP channel payouts were worked out by hand in Excel and partly through a paid outside vendor. Every cycle meant 500+ partners, 10+ payout grids and different KPI rules for each LOB and each level of the hierarchy.</p><p>It took 3–4 hours per cycle, every number had to be checked again, and each partner's details had to be sent out one by one.</p></div>
+  <div><h2>What I built</h2><p>Payvora, an encrypted in-house payout portal for Aditya Birla Capital Digital. It takes the cycle's disbursement data, applies the right grid and slab to every partner, works out disbursement, payout and revenue, and rolls the numbers up the hierarchy.</p><p>When the cycle is approved, it mails every partner their own payout details with a link. The paid vendor is no longer needed.</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>How a payout cycle runs</h2>
+  <div class="hflow">
+    <div class="hs"><b>Upload</b><span>Disbursement MIS, partner master and hierarchy mapping for the cycle</span></div>
+    <div class="hs"><b>Map</b><span>Every partner matched to its LOB, payout grid and BCSM → RCSM → zone</span></div>
+    <div class="hs"><b>Calculate</b><span>Slab-wise grids and KPI conditions give payout and revenue per partner</span></div>
+    <div class="hs"><b>Review</b><span>Totals, LOB and zone splits, and hierarchy achievement on the dashboard</span></div>
+    <div class="hs"><b>Mail</b><span>Each partner gets their own statement with a link, in one click</span></div>
   </div>
 </div></section>
-<footer>© 2026 Aman Sande · Mumbai</footer>
+<section class="band soft"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="fgrid">
+    <div><b>Three calculations in one place</b><span>Disbursement, payout and revenue for every partner, worked out together instead of in separate sheets.</span></div>
+    <div><b>10+ payout grids</b><span>Slab-wise grids for each LOB, with a different KPI condition for each LOB on top.</span></div>
+    <div><b>Hierarchy-wise KPIs</b><span>Numbers roll up from partner to BCSM, RCSM and zone, with different KPIs per LOB.</span></div>
+    <div><b>Statements by mail</b><span>Every partner is mailed their own payout details with a link — hundreds of mails in one go.</span></div>
+    <div><b>Encrypted data</b><span>Partner and payout data is kept encrypted in Payvora's own database file.</span></div>
+    <div><b>Replaced a vendor</b><span>Does the work a paid outside payout vendor used to do, in under 5 minutes a cycle.</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap cs2">
+  <div><h2>Built with</h2><div class="tags"><span>JavaScript</span><span>Own database file</span><span>Encryption</span><span>Email automation</span></div></div>
+  <div><h2>What's next</h2><p>Rebuilding Payvora as a hostable Next.js app with a SQL database behind an API, packaged with Docker, so it can go live for the wider team.</p></div>
+</div></section>
+<section class="band soft"><div class="wrap nextp"><span class="small">Next project</span><a href="#reportbot">ReportBot →</a></div></section>
+</main>
 
+<main id="v-reportbot" class="pview" hidden>
+<section class="band"><div class="wrap">
+  <a class="back" href="#featured">← All work</a><br>
+  <span class="st live">In use at work · Aditya Birla Capital Digital</span>
+  <h1>ReportBot</h1>
+  <p class="lead2">My own Power Automate-style flow tool. It turned a 6–8 hour daily reporting routine into an unattended run of under 5 minutes.</p>
+  <div class="imp"><div><b>&lt; 5 min</b><span>per run, down from 6–8 hours</span></div><div><b>5–10</b><span>LOBs mailed their own report</span></div><div><b>2</b><span>daily flows: Email Report and GRO Report</span></div><div><b>0</b><span>clicks — runs on a schedule</span></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="win big"><div class="wbar"><i></i><i></i><i></i><span>ReportBot · My flows</span></div><div id="app-reportbot"></div></div>
+  <p class="small" style="margin-top:12px">Working replica on sample data. Click any step to see its settings, press Test run to watch a full run, then check Run history. The demo plays about 40× faster than a real run.</p>
+</div></section>
+<section class="band soft"><div class="wrap cs2">
+  <div><h2>The problem</h2><p>Every morning the report data arrived by mail. It had to be downloaded, saved, pasted into the case dashboards, refreshed, formatted, checked and then mailed to 5–10 LOBs one by one.</p><p>That was 6–8 hours of the same manual steps every day — and Excel pop-ups meant someone had to sit and click through them.</p></div>
+  <div><h2>What I built</h2><p>ReportBot, a flow tool built with Python, Excel macros and Outlook. Each report is a flow — such as the Email Report and the GRO Report — set up once and then run on its own schedule.</p><p>A run reads the mails, files the attachments, refreshes ABCD_Case_Dashboard or GRO_Case_Dashboard, sets the date, runs the macros and mails every LOB. Nobody has to touch it.</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>What one run does</h2>
+  <div class="hflow">
+    <div class="hs"><b>Collect</b><span>Reads the day's report mails in Outlook and saves the attachments to dated folders</span></div>
+    <div class="hs"><b>Refresh</b><span>Opens the dashboard workbook, loads the resolved and transfer dumps and refreshes</span></div>
+    <div class="hs"><b>Date</b><span>Sets ToDate to the latest date in the data</span></div>
+    <div class="hs"><b>Macros</b><span>Runs formatting, calculation and email macros with pop-ups handled</span></div>
+    <div class="hs"><b>Deliver</b><span>Mails every LOB its own report — 5–10 mails per run</span></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="fgrid">
+    <div><b>Scheduled flows</b><span>The Email Report and GRO Report flows run every day at their set time.</span></div>
+    <div><b>Outlook in, Outlook out</b><span>Picks up the report mails and sends each LOB its own report.</span></div>
+    <div><b>Drives Excel</b><span>Opens the dashboards, refreshes them and runs their formatting, calculation and email macros.</span></div>
+    <div><b>No pop-ups to click</b><span>MsgBox OK prompts are handled, so a run never waits for a person.</span></div>
+    <div><b>Always the latest date</b><span>Sets the dashboard's ToDate to the latest data date before anything is mailed.</span></div>
+    <div><b>Hours back every day</b><span>6–8 hours of manual reporting now runs in under 5 minutes.</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap cs2">
+  <div><h2>Built with</h2><div class="tags"><span>Python</span><span>Excel VBA macros</span><span>Outlook automation</span><span>Scheduling</span></div></div>
+  <div><h2>Where it runs</h2><p>On my office laptop, against the same Excel dashboards and Outlook mailbox the team already uses — no new software for anyone else.</p></div>
+</div></section>
+<section class="band soft"><div class="wrap nextp"><span class="small">Next project</span><a href="#payout-engine">Payout calculation engine →</a></div></section>
+</main>
+<main id="v-page" class="pview" hidden></main>
+<style>
+.alog{max-width:420px;margin:6vh auto;background:var(--soft);border-radius:18px;padding:28px;display:grid;gap:12px;text-align:center}.alog .av{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:22px;margin:0 auto}
+.alog label{text-align:left;display:grid;gap:5px;font-weight:600}.alog .err{color:#b42318;font-weight:600;min-height:22px;margin:0}
+.ahead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}.ahead h1{font-size:clamp(30px,4vw,44px)}
+.akp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:26px}.akp div{background:var(--soft);border-radius:14px;padding:16px}.akp b{display:block;font-size:32px;font-weight:600;line-height:1.1}.akp span{color:var(--mute);font-size:14px}.akp div:first-child{background:var(--y);color:#111}.akp div:first-child span{color:#333}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:26px}.abox{border:1.5px solid var(--line);border-radius:14px;padding:16px}.abox h3{font-size:18px;margin-bottom:12px}
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1.5px solid var(--ink)}.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mute)}.days i{display:block;width:100%;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px}.days div:last-child i{background:var(--y);outline:1.5px solid var(--ink)}
+.dlbl{display:flex;gap:4px;margin-top:4px}.dlbl span{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+.amsg{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}.amsg.new{border-color:var(--ink)}.amsg .mt2{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}.amsg .mt2 b{font-size:17px}.amsg .tx{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+.anew{display:inline-block;background:var(--y);color:#111;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px}
+.amsg .row{margin:0}.amsg .btn,.amsg button{min-height:40px;font-size:14px}
+</style>
+<main id="v-admin" hidden><section class="band"><div class="wrap" id="adm"></div></section></main>
+
+
+<footer><span>© 2026 Aman Sande · Mumbai</span><span>This site counts page visits. Messages you send are saved so I can reply.</span></footer>
 <style>
 .ov{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.55);display:none;align-items:flex-start;justify-content:center;padding:max(3vh,12px) 12px;overflow-y:auto}
 .ov.on{display:flex}
@@ -278,10 +568,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}tr.sel td{backg
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}.empty button{margin-top:12px}
 .out{background:var(--soft);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;min-height:60px}
 </style>
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="modal"><div class="mh"><div><h3 id="mt"></h3><p id="md"></p></div><button class="ghost" id="mx" aria-label="Close demo">Close</button></div><div class="mb" id="mb"></div></div>
-</div>
-
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -301,171 +587,166 @@ const thumbs={
  rp:'<svg viewBox="0 0 300 120"><rect x="20" y="14" width="260" height="92" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="14" width="260" height="18" rx="8" fill="#a6192e"/><rect x="20" y="24" width="260" height="8" fill="#a6192e"/><g fill="#a6192e"><rect x="34" y="44" width="110" height="10"/><rect x="44" y="60" width="90" height="10"/><rect x="56" y="76" width="66" height="10"/><rect x="66" y="92" width="46" height="8"/></g><g fill="var(--ink)"><rect x="170" y="70" width="14" height="28"/><rect x="190" y="58" width="14" height="40"/><rect x="210" y="64" width="14" height="34"/><rect x="230" y="46" width="14" height="52"/><rect x="250" y="52" width="14" height="46"/></g></svg>'
 };
 
-const P=[
- {id:'pay',t:'Payvora — payout portal',st:'In use at work',d:'In-house payout dashboard for the RP channel at Aditya Birla Capital Digital: works out disbursement, payout and revenue, then emails every partner their statement.',tags:['JavaScript','SQL database','Next.js','Docker'],res:'3–4 hours per cycle → under 5 minutes',
-  imp:[['< 5 min','per payout cycle, down from 3–4 hours'],['500+','partners paid every cycle'],['10+','payout grids and slabs'],['Multiple','LOBs with hierarchy-wise KPIs']],
-  prob:'RP channel payouts were worked out by hand in Excel and through a paid outside vendor. Every cycle meant 500+ partners, 10+ payout grids and different KPI rules for each LOB and level of the hierarchy — 3–4 hours of manual work with plenty of room for mistakes.',
-  built:'Payvora, an encrypted in-house payout dashboard. It takes the cycle\'s disbursement data, applies the right grid and slab to every partner, calculates payout and revenue, and mails each partner their own details with a link — so the paid vendor is no longer needed.',
-  flow:['Upload the cycle\'s disbursement MIS and partner master','Map every partner to its LOB, payout grid and hierarchy','Apply slab-wise grids and KPI conditions to calculate payout and revenue','Review totals, LOB splits and exceptions on the dashboard','Email each partner their payout details with a link'],
-  feat:['Encrypted data stored in its own database','10+ configurable payout grids and slabs','Hierarchy-wise and LOB-wise KPI calculations','One-click mailing of personal statements to every partner','Replaced a paid outside payout vendor','Being rebuilt as a hostable Next.js app with a SQL API and Docker'],run:demoPay},
- {id:'bot',t:'ReportBot — report automation',st:'In use at work',d:'My own Power Automate-style flow tool: reads report mails, files the data, refreshes the dashboards, runs their macros and mails every LOB its report — on a schedule.',tags:['Python','Excel VBA','Outlook','Scheduling'],res:'6–8 hours of manual work → under 5 minutes',
-  imp:[['< 5 min','per run, down from 6–8 hours'],['5–10','LOBs mailed their own report'],['0','clicks — runs on a schedule']],
-  prob:'Every day the report data arrived by mail. It had to be downloaded, saved, pasted into the case dashboards, refreshed, formatted and then mailed to 5–10 LOBs one by one — 6–8 hours of the same manual steps.',
-  built:'ReportBot, a flow tool built with Python, Excel macros and Outlook. Each flow — such as the Email Report and the GRO Report — is set up once and then runs on its own schedule, with no pop-ups to click through.',
-  flow:['Read the day\'s report mails in Outlook','Save the attachments into dated folders','Open the dashboard workbook and refresh the data','Set the dashboard date to the latest data date','Run the formatting and calculation macros','Mail every LOB its own report'],
-  feat:['Scheduled flows for the Email Report and GRO Report','Works with ABCD_Case_Dashboard and GRO_Case_Dashboard','Runs any workbook\'s macro with no MsgBox OK clicks','Picks the latest data date automatically before mailing','Step-by-step run log'],run:demoBot},
- {id:'eng',t:'Payout calculation engine',st:'In use at work',d:'Matches LOB files to the analytics base across three different ID columns, fills GMV and MIS fields, and calculates revenue against the product grid — as an Excel add-in and a web page.',tags:['Excel VBA','Excel add-in','HTML/JS'],res:'One click from raw files to a payout-ready base',
-  imp:[['1 click','from raw files to updated base'],['3','ID columns matched automatically'],['2','calculation modes']],
-  prob:'Each month the LOB files and the Base file from the analytics team used different IDs — Application, LAN or Deal No on one side, Finverse_ID, Product_Holding_Code or an alternate code on the other. Matching them and filling GMV by hand came before any payout or revenue could be calculated.',
-  built:'A payout calculation engine that does the matching and the maths in one go. It runs as an Excel add-in — a ribbon button that opens a VBA window — and as a one-click HTML version.',
-  flow:['Import the Base file, the revenue grid and the MIS','Match IDs on Finverse_ID, Product_Holding_Code or the alternate code','Fill GMV and MIS fields — scheme, status, ROI, tenor, PF, insurance, net disbursement','Calculate revenue and revenue % on the BL / DL / Hybrid / STUL grid, or ABCDL GMV from average outstanding','Download the updated Base file'],
-  feat:['Excel ribbon add-in with its own VBA window','Two modes: BL / DL / Hybrid / STUL and ABCDL','ABCDL GMV worked out as Avg O/s in Cr ÷ 12 × 1 Cr','BCSM → RCSM → ZCSM mapping for incentive working','Downloadable output file'],run:demoEng},
- {id:'rp',t:'RP onboarding Power BI dashboard',st:'At work',d:'Tracks referral partners from application to code activation — funnel by stage, monthly trend and zone split — in Aditya Birla Capital colours, refreshing from Excel on OneDrive.',tags:['Power BI','Power Query','DAX','OneDrive'],res:'Onboarding status for every zone on one page',
-  imp:[['Auto','refresh from Excel on OneDrive'],['1 page','for funnel, trend and zones']],
-  prob:'RP onboarding was tracked in Excel sheets, so it was hard to see how many partners were stuck at each stage, or how each zone was doing month by month.',
-  built:'A Power BI dashboard in the Aditya Birla Capital brand colours, connected to the onboarding Excel file on OneDrive so every update flows into the report without manual refreshes.',
-  flow:['Onboarding tracker kept in Excel on OneDrive','Power Query cleans and shapes the data','DAX measures for conversion and pending cases','Report pages: funnel by stage, monthly trend, zone split','Slicers for zone and month'],
-  feat:['Brand-themed report','Onboarding funnel from application to activation','Pending-verification tracking','Zone and month slicers'],run:demoRP},
- {id:'tij',t:'Tijori — encrypted cloud',st:'In progress',d:'Self-hosted personal cloud for photos, videos and documents, where files are encrypted before they are stored. The demo really encrypts your text in the browser.',tags:['Node.js','Encryption','Self-hosted'],res:'Nothing readable is ever stored',
-  imp:[['AES-256','encryption'],['1 click','launcher to host it']],
-  prob:'I wanted somewhere private for my photos, videos and documents without handing them to a public cloud.',
-  built:'Tijori (Hindi for a safe), a self-hosted cloud web app built on Node.js. Files are encrypted before they are stored, and the whole app starts from a one-click launcher.',
-  flow:['Pick photos, videos or documents to upload','Files are encrypted with a key from your password','Only encrypted data is stored on your own machine','Open or share through the app','Files decrypt only with the right key'],
-  feat:['Encrypted storage','Photos, videos and documents','Sharing','One-click launcher for self-hosting'],run:demoTij},
- {id:'dna',t:'Cancer detection from genomic data',st:'ML project',d:'Machine learning model that classifies samples as cancerous or normal from genomic data, after normalising the data and selecting the most informative genes.',tags:['Python','Pandas','scikit-learn','Machine learning'],res:'Shows which genes drive each prediction',
-  imp:[['Genomic','data as input'],['Binary','cancer vs normal']],
-  prob:'Genomic data has thousands of features for every sample, which makes it hard to see which genes separate cancerous samples from normal ones.',
-  built:'A classification model that cleans and normalises genomic data, keeps the most informative genes, and predicts cancer or normal for each sample, along with the genes that drove the prediction.',
-  flow:['Load the genomic dataset','Clean and normalise the values','Select the most informative genes','Train the classifier','Evaluate on held-out samples and predict'],
-  feat:['Data cleaning and normalisation','Feature (gene) selection','Model evaluation: accuracy, sensitivity, specificity','Per-sample explanation of the top genes'],run:demoDna}
-];
+/* ---------- project pages ---------- */
+const PG={
+ 'payout-engine':{t:'Payout calculation engine',th:'eng',st:'In use at work · Aditya Birla Capital Digital',live:1,
+  card:'Matches the Base file, revenue grid and MIS, then works out GMV, revenue and revenue % — as an Excel add-in and a web page.',res:'One click from raw files to a payout-ready Base',tags:['Excel VBA','Excel add-in','HTML','JavaScript'],
+  lead:'One click from raw Excel files to a payout-ready Base file — matching, MIS fields, GMV and revenue all worked out for you.',
+  imp:[['1 click','from raw files to the updated Base'],['3','files in: Base, revenue grid, MIS'],['2','modes: BL / DL / Hybrid / STUL and ABCDL'],['8','MIS fields mapped into the Base']],
+  url:'Payout Calculation Engine',hint:'Working replica on sample data. Import the files, press Map and calculate, look through the tabs, then switch the mode to ABCDL.',
+  prob:['Every month the Base file from the analytics team, the revenue grid and the ABCD MIS had to be lined up by hand. The files use different IDs, so each row had to be matched before scheme, status, ROI, tenor, PF, insurance and net disbursement could be copied across.','Only then could GMV, revenue and revenue % be worked out — slow, repetitive and easy to get wrong.'],
+  built:['A payout calculation engine that does the matching and the maths in one go. It runs inside Excel as an add-in — a ribbon button that opens a VBA window — and as a one-click web page.','It maps the MIS into the Base on Product_Holding_Code, applies the ABCL-NBFC revenue grid for BL, DL, Hybrid and STUL, and returns the updated Base file. In ABCDL mode it works out GMV from the monthly ABCDL Outstanding MIS.'],
+  flow:[['Import','Base file, revenue grid and ABCD MIS'],['Match','Rows matched on Product_Holding_Code'],['Fill','Scheme, status, ROI, tenor, PF, insurance, net disbursement and product code'],['Calculate','Revenue and revenue % on the BL / DL / Hybrid / STUL grid'],['Return','The updated Base file, ready for payout']],
+  feat:[['Excel add-in','A ribbon button inside Excel opens the engine in its own VBA window.'],['One-click web version','Import the files in the browser and get the updated Base back.'],['ABCDL mode','Takes Avg O/s in Cr from the ABCDL Outstanding MIS and works out GMV as Avg O/s ÷ 12 × 1 Cr into the Base\'s Ops GMV.'],['ID matching','LOB Application, LAN or Deal No matched against Finverse_ID, Product_Holding_Code or the alternate code.'],['Incentive working','BCSM incentive built from the Ops sheet, the target sheet and the BCSM → RCSM → ZCSM designation mapping.']],
+  side:['Two ways to run it','Inside Excel for people who work in spreadsheets all day, or as a web page that needs nothing installed.'],next:'rp-dashboard',app:engineApp},
+ 'rp-dashboard':{t:'RP onboarding dashboard',th:'rp',st:'Power BI · in progress',
+  card:'Power BI report of RP onboarding — funnel, trend and zone split — in Aditya Birla Capital colours, fed from Excel on OneDrive.',res:'Onboarding status for every zone on one page',tags:['Power BI','Power Query','DAX','Excel','OneDrive'],
+  lead:'A Power BI report that shows where every referral partner is in onboarding — in Aditya Birla Capital colours, fed straight from Excel on OneDrive.',
+  imp:[['Auto','refresh from Excel on OneDrive'],['1 page','funnel, trend and zone split'],['Brand','Aditya Birla Capital colour theme']],
+  url:'Power BI · RP_POWER_BI',hint:'Working replica on sample data. Change the zone and month slicers, then open the Partner list page at the bottom.',
+  prob:['RP onboarding was tracked in Excel. To see how many partners were stuck at each stage, or how each zone was doing, someone had to filter and count by hand every time.'],
+  built:['An RP onboarding dashboard in Power BI (RP_POWER_BI.pbix), themed in Aditya Birla Capital brand colours.','It reads the onboarding Excel file on OneDrive, so updates to the sheet flow into the report automatically.'],
+  flow:[['Excel on OneDrive','The onboarding tracker the team keeps up to date'],['Power Query','Cleans and shapes the sheet'],['DAX measures','Conversion, pending and activation counts'],['Report pages','Funnel, monthly trend, zone split and partner list'],['Refresh','New rows show up without rebuilding anything']],
+  feat:[['Brand theme','Report styled in Aditya Birla Capital colours.'],['Live from OneDrive','Connected to the Excel file on OneDrive instead of a local copy.'],['Funnel view','How many partners sit at each onboarding stage.'],['Slicers','Filter every visual by zone and month.']],
+  side:['Status','Being built now — the report and theme are in place, with the OneDrive connection for automatic refresh.'],next:'tijori',app:rpApp},
+ 'tijori':{t:'Tijori',th:'tij',st:'Personal project · in progress',
+  card:'Self-hosted personal cloud for photos, videos and documents, where every file is encrypted before it is stored.',res:'Real in-browser encryption in the demo',tags:['Node.js','JavaScript','Encryption','Self-hosting'],
+  lead:'A self-hosted personal cloud for photos, videos and documents, where every file is encrypted before it is stored.',
+  imp:[['AES-256','encryption on every file'],['Self-hosted','runs on my own machine'],['1 click','launcher to start it']],
+  url:'Tijori · My vault',hint:'Working replica — the encryption is real and runs in your browser. Unlock with the demo password, open a file, then upload one of your own. Nothing leaves your device.',
+  prob:['I wanted a private place for my photos, videos and documents that I control — not a public cloud that can read what I store.'],
+  built:['Tijori (Hindi for a safe) is a web app built on Node.js that I host myself.','Files are encrypted before they are stored, can be shared with a link, and the whole app starts from a one-click launcher.'],
+  flow:[['Unlock','Your password unlocks the vault'],['Upload','Pick photos, videos or documents'],['Encrypt','Each file is encrypted before it is saved'],['Store','Only encrypted data sits on the disk'],['Share','Send a link to a file']],
+  feat:[['Encrypted storage','Nothing readable is kept on disk.'],['Photos, videos, documents','One place for all three, sorted by type.'],['Share links','Share a file with a link.'],['Self-hosted','Runs on my own computer, not someone else\'s cloud.'],['One-click launcher','Start the whole app without typing commands.']],
+  side:['Status','In progress — building it to be secure enough for my own family\'s files.'],next:'cancer-detection',app:tijoriApp},
+ 'cancer-detection':{t:'Cancer detection from genomic data',th:'dna',st:'Data science project',
+  card:'Machine learning model that classifies samples as cancerous or normal from genomic data.',res:'Interactive model demo',tags:['Python','Pandas','Machine learning'],
+  lead:'A machine learning model that classifies samples as cancerous or normal from genomic data.',
+  imp:[['Genomic','gene-level input data'],['2 classes','cancer or normal']],
+  url:'Cancer detection · model demo',hint:'Interactive demo with illustrative weights on synthetic data — not the real model\'s results. Pick a sample or drag a gene, then run the test-set evaluation.',
+  prob:['Genomic data has thousands of values for every sample, which makes it hard to tell by eye which genes separate cancerous samples from normal ones.'],
+  built:['A classification model that prepares the genomic data, focuses on the most informative genes and predicts whether a sample is cancerous or normal, checked on samples it has not seen.'],
+  flow:[['Load','The genomic dataset'],['Prepare','Clean and normalise the values'],['Select','Keep the most informative genes'],['Train','Fit the classification model'],['Evaluate','Test on held-out samples']],
+  feat:[['Data preparation','Cleaning and normalising gene-level data.'],['Feature selection','Narrowing thousands of genes down to the useful ones.'],['Model evaluation','Accuracy, sensitivity and specificity on held-out samples.']],
+  side:['What I learned','Working with very wide data, where there are far more genes than samples.'],next:'payvora',app:el=>{el.innerHTML='<div class="dnw" id="dnw"></div>';demoDna($('#dnw'))}}
+};
+const NAMES={payvora:'Payvora',reportbot:'ReportBot'};for(const k in PG)NAMES[k]=PG[k].t;
+$('#pgrid').innerHTML=Object.entries(PG).map(([id,p])=>`<a class="card" href="#${id}"><div class="thumb">${thumbs[p.th]}</div><span class="st${p.live?' live':''}">${p.st.split(' · ')[0]}</span><h3>${p.t}</h3><p>${p.card}</p><div class="res">${p.res}</div><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><span class="btn ghost go">Open project</span></a>`).join('');
+const pageHTML=id=>{const d=PG[id];return `<section class="band"><div class="wrap"><a class="back" href="#projects">← All projects</a><br><span class="st${d.live?' live':''}">${d.st}</span><h1>${d.t}</h1><p class="lead2">${d.lead}</p><div class="imp">${d.imp.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="win big"><div class="wbar"><i></i><i></i><i></i><span>${d.url}</span></div><div id="app-x"></div></div><p class="small" style="margin-top:12px">${d.hint}</p></div></section>
+<section class="band soft"><div class="wrap cs2"><div><h2>The problem</h2>${d.prob.map(p=>`<p>${p}</p>`).join('')}</div><div><h2>What I built</h2>${d.built.map(p=>`<p>${p}</p>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>How it works</h2><div class="hflow">${d.flow.map(([a,b])=>`<div class="hs"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></section>
+<section class="band soft"><div class="wrap"><h2>What it does</h2><div class="fgrid">${d.feat.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap cs2"><div><h2>Built with</h2><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div></div><div><h2>${d.side[0]}</h2><p>${d.side[1]}</p></div></div></section>
+<section class="band soft"><div class="wrap nextp"><span class="small">Next project</span><a href="#${d.next}">${NAMES[d.next]} →</a></div></section>`};
 
-$('#pgrid').innerHTML=P.map(p=>`<article class="card"><div class="thumb">${thumbs[p.id]}</div><span class="st${p.st==='In use at work'?' live':''}">${p.st}</span><h3>${p.t}</h3><p>${p.d}</p><div class="res">${p.res}</div><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="cbtn"><button class="ghost" data-id="${p.id}" data-v="cs">Case study</button><button data-id="${p.id}" data-v="demo">Live demo</button></div></article>`).join('');
-
-const ov=$('#ov'),mb=$('#mb');let lastBtn=null;
-const csHTML=p=>`<div class="imp">${p.imp.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="csg"><div><h4>The problem</h4><p>${p.prob}</p><h4>What I built</h4><p>${p.built}</p><h4>Key features</h4><ul>${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul></div><div><h4>How it works</h4><ol class="flowl">${p.flow.map(f=>`<li>${f}</li>`).join('')}</ol><h4>Built with</h4><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div><button style="margin-top:22px" id="godemo">Run the live demo</button></div></div>`;
-function show(p,v){clearT();const t=[...mb.querySelectorAll('.tabs button')];t.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));const c=$('#mc',mb);c.innerHTML='';$('#md').textContent=v==='cs'?p.d:'Live demo on sample data.';if(v==='cs'){c.innerHTML=csHTML(p);$('#godemo',c).onclick=()=>show(p,'demo')}else p.run(c)}
-function openDemo(id,v='cs'){const p=P.find(x=>x.id===id);$('#mt').textContent=p.t;mb.innerHTML=`<div class="tabs" role="tablist"><button data-v="cs" role="tab">Case study</button><button data-v="demo" role="tab">Live demo</button></div><div id="mc"></div>`;mb.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(p,b.dataset.v));ov.classList.add('on');document.body.style.overflow='hidden';show(p,v);ov.scrollTop=0;$('#mx').focus();try{history.replaceState(null,'','#'+id)}catch(e){}}
-function closeDemo(){clearT();ov.classList.remove('on');document.body.style.overflow='';mb.innerHTML='';try{history.replaceState(null,'','#projects')}catch(e){}lastBtn&&lastBtn.focus()}
-$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){lastBtn=b;openDemo(b.dataset.id,b.dataset.v)}});
-$('#mx').addEventListener('click',closeDemo);ov.addEventListener('click',e=>{if(e.target===ov)closeDemo()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeDemo()});
-
-/* ---------- Payvora ---------- */
-function demoPay(el){
- const names=['Andheri Loan Point','Thane Finserv','Vashi Credit Hub','Borivali Money Desk','Powai Advisors','Kurla Capital','Dadar Finance Co','Malad Partners','Pune Lend Link','Nashik Credit Care','Navi Mumbai Loans','Kalyan Finmart'];
- const lobs=['BL','DL','Hybrid','STUL'],rev={BL:.02,DL:.015,Hybrid:.0175,STUL:.025};
- rnd=11;const rows=names.map((n,i)=>({code:'RP-'+(1041+i*7),n,lob:lobs[i%4],d:Math.round((8+r()*150))*100000}));
- const grids={std:['Standard grid',[[2500000,.005],[5000000,.0075],[10000000,.01],[1e15,.0125]]],acc:['Festive accelerator grid',[[2500000,.0075],[5000000,.01],[10000000,.0125],[1e15,.015]]]};
- let res=null,gsel='std',view='run',sel=0;
- el.innerHTML=`<div class="app"><div class="side"><div class="brand">Payvora</div>${[['run','Run payout'],['dash','Dashboard'],['stmt','Statements']].map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('')}</div><div class="main" id="pm"></div></div>`;
- const side=[...el.querySelectorAll('.side button')],M=$('#pm',el);
- const go=v=>{view=v;clearT();side.forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()};
- side.forEach(b=>b.onclick=()=>go(b.dataset.v));
- const empty=()=>{M.innerHTML=`<div class="empty">No payout cycle has run yet.<br><button id="pgo">Go to Run payout</button></div>`;$('#pgo',M).onclick=()=>go('run')};
- function render(){
-  if(view==='run'){const g=grids[gsel][1];
-   M.innerHTML=`<div class="row"><label>Payout grid<select id="pg">${Object.entries(grids).map(([k,v])=>`<option value="${k}"${k===gsel?' selected':''}>${v[0]}</option>`).join('')}</select></label><button id="prun">${res?'Run again':'Run payout cycle'}</button></div>
-   <p class="small" style="margin:0 0 10px">Slabs: up to ₹25L → ${(g[0][1]*100).toFixed(2)}%, ₹25–50L → ${(g[1][1]*100).toFixed(2)}%, ₹50L–1Cr → ${(g[2][1]*100).toFixed(2)}%, above ₹1Cr → ${(g[3][1]*100).toFixed(2)}%</p>
-   <div class="kp"><div><b id="k1">0</b><span>partners processed</span></div><div><b id="k2">₹0</b><span>total payout</span></div><div><b id="k3">₹0</b><span>revenue</span></div><div><b id="k4">0.0s</b><span>cycle time</span></div></div>
-   <div class="scroll"><table><thead><tr><th>Partner</th><th>LOB</th><th class="num">Disbursed</th><th class="num">Rate</th><th class="num">Payout</th><th>Mail</th></tr></thead><tbody id="pt">${rows.map(x=>`<tr><td>${x.code} · ${x.n}</td><td>${x.lob}</td><td class="num">${inr(x.d)}</td><td class="num">—</td><td class="num">—</td><td><span class="small">Pending</span></td></tr>`).join('')}</tbody></table></div><div id="pnext"></div>`;
-   $('#pg',M).onchange=e=>{gsel=e.target.value;res=null;render()};
-   $('#prun',M).onclick=function(){clearT();this.disabled=true;$('#pg',M).disabled=true;const t0=performance.now(),tr=[...M.querySelectorAll('#pt tr')];let tp=0,tv=0;const out=[];
-    rows.forEach((x,i)=>later(()=>{const rate=g.find(s=>x.d<=s[0])[1],p=x.d*rate,rv=x.d*rev[x.lob];tp+=p;tv+=rv;out.push({...x,rate,p,rv,at:now()});
-     tr.forEach(t=>t.classList.remove('hl'));tr[i].classList.add('hl');tr[i].cells[3].textContent=(rate*100).toFixed(2)+'%';tr[i].cells[4].textContent=inr(p);tr[i].cells[5].innerHTML='<span class="ok">Sent</span>';
-     $('#k1',M).textContent=i+1;$('#k2',M).textContent=inr(tp);$('#k3',M).textContent=inr(tv);$('#k4',M).textContent=((performance.now()-t0)/1000).toFixed(1)+'s';
-     if(i===rows.length-1){res=out;$('#prun',M).disabled=false;$('#pg',M).disabled=false;$('#prun',M).textContent='Run again';$('#pnext',M).innerHTML='<div class="row" style="margin-top:14px"><span class="ok">Cycle complete · '+rows.length+' statements mailed</span><button class="ghost" id="pd">Open dashboard</button></div>';$('#pd',M).onclick=()=>go('dash')}},240*(i+1)))}}
-  else if(view==='dash'){if(!res)return empty();const tp=res.reduce((t,x)=>t+x.p,0),tv=res.reduce((t,x)=>t+x.rv,0),td=res.reduce((t,x)=>t+x.d,0);
-   const by=lobs.map(l=>[l,res.filter(x=>x.lob===l).reduce((t,x)=>t+x.p,0)]),mx=Math.max(...by.map(x=>x[1])),top=[...res].sort((a,b)=>b.p-a.p).slice(0,5);
-   M.innerHTML=`<div class="kp"><div><b>${inr(td)}</b><span>disbursed</span></div><div><b>${inr(tp)}</b><span>payout</span></div><div><b>${inr(tv)}</b><span>revenue</span></div><div><b>${(tp/tv*100).toFixed(1)}%</b><span>payout as % of revenue</span></div></div>
-   <div class="two"><div><b>Payout by LOB</b><div class="bars" style="margin-top:10px">${by.map(([l,v])=>`<div class="bar"><span>${l}</span><i class="${v===mx?'y':''}" style="width:${v/mx*100}%"></i><span class="num">${(v/100000).toFixed(1)}L</span></div>`).join('')}</div></div>
-   <div><b>Top partners</b><div class="scroll" style="margin-top:6px"><table><tbody>${top.map(x=>`<tr><td>${x.n}</td><td class="num">${inr(x.p)}</td></tr>`).join('')}</tbody></table></div></div></div><p class="small">${grids[gsel][0]} · cycle run at ${res[0].at}</p>`}
-  else{if(!res)return empty();
-   M.innerHTML=`<p class="small" style="margin-top:0">Select a partner to see the statement they received.</p><div class="scroll"><table><thead><tr><th>Partner</th><th>LOB</th><th class="num">Payout</th><th>Mailed</th></tr></thead><tbody id="ps">${res.map((x,i)=>`<tr class="click${i===sel?' sel':''}" data-i="${i}" tabindex="0"><td>${x.code} · ${x.n}</td><td>${x.lob}</td><td class="num">${inr(x.p)}</td><td>${x.at}</td></tr>`).join('')}</tbody></table></div><div id="pc"></div>`;
-   const card=()=>{const x=res[sel];$('#pc',M).innerHTML=`<div class="stmt"><b style="font-size:18px">Payout statement</b><div class="small">${x.code} · ${x.n}</div><dl><dt>LOB</dt><dd>${x.lob}</dd><dt>Disbursed this cycle</dt><dd>${inr(x.d)}</dd><dt>Grid</dt><dd>${grids[gsel][0]}</dd><dt>Slab rate</dt><dd>${(x.rate*100).toFixed(2)}%</dd><dt>Payout</dt><dd>${inr(x.p)}</dd></dl><div class="small">Mailed at ${x.at} with a secure link: /s/${x.code}-${(x.d%9973).toString(16)}</div></div>`};
-   card();$('#ps',M).addEventListener('click',e=>{const t=e.target.closest('tr');if(!t)return;sel=+t.dataset.i;M.querySelectorAll('#ps tr').forEach(r=>r.classList.toggle('sel',r===t));card()});
-   $('#ps',M).addEventListener('keydown',e=>{if(e.key==='Enter')e.target.closest('tr')?.click()})}
- }
- go('run');
-}
-
-/* ---------- ReportBot ---------- */
-function demoBot(el){
- const LOB=['Investment','Insurance','Lending','Housing Finance','Health','Digital Loans','Payments'];
- const F=[{n:'Email Report',h:9,m:30,wb:'ABCD_Case_Dashboard.xlsm',to:LOB},{n:'GRO Report',h:10,m:0,wb:'GRO_Case_Dashboard.xlsm',to:LOB.slice(0,5)}];
- let cur=0,on=true;
- el.innerHTML=`<div class="app"><div class="side"><div class="brand">ReportBot</div>${F.map((f,i)=>`<button class="fl" data-i="${i}">${f.n}<small>Daily · ${String(f.h).padStart(2,'0')}:${String(f.m).padStart(2,'0')}</small></button>`).join('')}<label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px;padding:0 10px;cursor:pointer"><input type="checkbox" id="bsch" checked style="width:18px;min-height:18px"> Schedule on</label></div>
- <div class="main"><div class="row" style="justify-content:space-between;align-items:center"><div><b id="fn" style="font-size:19px"></b><div class="small" id="fs"></div></div><button id="brun">Run now</button></div>
- <div class="steps" id="bs"></div><div class="log" id="blog" aria-live="polite"></div>
- <div class="kp" style="margin-top:10px"><div><b id="bm"></b><span>LOB mails sent</span></div><div><b id="bt">0.0s</b><span>run time (manual: 6–8 h)</span></div><div><b>0</b><span>clicks needed</span></div></div></div></div>`;
- const steps=f=>["Read today's report mails in Outlook","Save attachments to dated folders",`Open ${f.wb} and refresh data`,"Set ToDate to the latest data date","Run formatting and calculation macros — no OK pop-ups",`Mail each LOB its report (${f.to.length} LOBs)`];
- const next=f=>{const d=new Date(),t=new Date();t.setHours(f.h,f.m,0,0);return (t>d?'Today ':'Tomorrow ')+String(f.h).padStart(2,'0')+':'+String(f.m).padStart(2,'0')};
- const draw=()=>{clearT();const f=F[cur];el.querySelectorAll('.fl').forEach((b,i)=>b.classList.toggle('on',i===cur));$('#fn',el).textContent=f.n;$('#fs',el).textContent=on?'Next run: '+next(f):'Schedule paused';
-  $('#bs',el).innerHTML=steps(f).map(s=>`<div class="step"><span class="dot"></span><span>${s}</span></div>`).join('');$('#blog',el).textContent='Waiting for '+(on?'schedule or ':'')+'Run now…';$('#bm',el).textContent='0 / '+f.to.length;$('#bt',el).textContent='0.0s';$('#brun',el).disabled=false;$('#brun',el).textContent='Run now'};
- el.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
- $('#bsch',el).onchange=e=>{on=e.target.checked;$('#fs',el).textContent=on?'Next run: '+next(F[cur]):'Schedule paused'};
- const log=t=>{const g=$('#blog',el);g.textContent+='\n['+now()+'] '+t;g.scrollTop=g.scrollHeight};
- $('#brun',el).onclick=function(){clearT();const b=this,f=F[cur];b.disabled=true;$('#blog',el).textContent='Flow "'+f.n+'" started';const st=[...el.querySelectorAll('.step')];st.forEach(s=>s.className='step');const t0=performance.now();let t=0;
-  const lines=[['Found '+(f.to.length+2)+' report mails in Inbox/Reports','Downloaded Case_Dump.xlsx, Transfer_Dump.xlsx'],['Saved to \\Reports\\'+new Date().toLocaleDateString('en-GB').split('/').join('-'),'Moved older files to archive'],['Opened '+f.wb,'Refreshed 14,382 rows'],['ToDate set to '+new Date(Date.now()-864e5).toLocaleDateString('en-GB')],['Formatting done','FTD and MTD calculations done'],[]];
-  steps(f).forEach((s,i)=>{later(()=>{st[i].className='step run';log('▶ '+s)},t);t+=380;
-   if(i<5)lines[i].forEach(x=>{later(()=>log('  '+x),t);t+=300});
-   else f.to.forEach((l,j)=>{later(()=>{log('  Mail sent → '+l+' team');$('#bm',el).textContent=(j+1)+' / '+f.to.length},t);t+=240});
-   later(()=>{st[i].className='step done';$('#bt',el).textContent=((performance.now()-t0)/1000).toFixed(1)+'s'},t);t+=140});
-  later(()=>{log('✔ Flow finished');b.disabled=false;b.textContent='Run again'},t)};
+/* ---------- Payout engine app ---------- */
+function engineApp(root){
+ const PR=['BL','DL','Hybrid','STUL'],SCH={BL:'BL Prime',DL:'DL Express',Hybrid:'Hybrid Flexi',STUL:'STUL Plus'},PC={BL:'BL01',DL:'DL02',Hybrid:'HY01',STUL:'ST01'};
+ const GR={BL:[[14,1.5],[99,2]],DL:[[16,1.2],[99,1.6]],Hybrid:[[14,1.4],[99,1.8]],STUL:[[18,2],[99,2.5]]};
+ let s=31;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ const base=Array.from({length:10},(_,i)=>({fid:'FV'+(10231+i*41),phc:'PH'+(77801+i*13),prod:PR[i%4],bcsm:'BCSM '+['W1A','W1B','N1A','S2C','E1B'][i%5]}));
+ const mis=base.filter((_,i)=>i!==6).map((b,i)=>{const net=Math.round((5+R()*55)*1e5/1000)*1000;return{phc:b.phc,sch:SCH[b.prod],stt:i===4?'Partly disbursed':'Disbursed',roi:+(11.5+R()*7.5).toFixed(2),ten:6*(2+Math.floor(R()*9)),pf:Math.round(net*(.01+R()*.01)),ins:Math.round(net*(.005+R()*.007)),net,pc:PC[b.prod]}});
+ mis.push({phc:'PH99990',sch:'BL Prime',stt:'Disbursed',roi:13.2,ten:36,pf:18000,ins:7000,net:1200000,pc:'BL01'});
+ const ab=[['LAN0091',3.6],['LAN0144',1.8],['LAN0170',5.1],['LAN0203',2.4],['LAN0228',0.9],['LAN0251',4.2]].map(([lan,os])=>({lan,os}));
+ const st={mode:'grid',got:{},out:null,tab:'base'};
+ const FILES={grid:[['base','Base file','Incentive Base BCSM.xlsx','10 rows · Finverse_ID, Product_Holding_Code, product'],['grid','Revenue grid','ABCL-NBFC revenue grid.xlsx','4 products · 8 ROI bands'],['mis','ABCD MIS','ABCD MIS.xlsx','10 rows · 8 fields to map']],abcdl:[['base','Base file','Incentive Base BCSM.xlsx','6 ABCDL rows · LAN no'],['os','ABCDL Outstanding MIS','ABCDL Outstanding MIS.xlsx','6 LANs · Avg O/s in Cr']]};
+ root.innerHTML=`<div class="en"><div class="eh"><b>Payout Calculation Engine</b><label>Calculation<select id="emode"><option value="grid">BL / DL / Hybrid / STUL</option><option value="abcdl">ABCDL</option></select></label></div><div class="eb" id="eb"></div></div>`;
+ const E=root.querySelector('#eb'),q=x=>E.querySelector(x);
+ root.querySelector('#emode').onchange=e=>{st.mode=e.target.value;st.got={};st.out=null;st.tab='base';draw()};
+ const rate=(p,roi)=>GR[p].find(g=>roi<g[0])[1];
+ function calc(){if(st.mode==='grid'){const rows=base.map(b=>{const m=mis.find(x=>x.phc===b.phc);if(!m)return{...b,miss:1};const g=rate(b.prod,m.roi),rev=Math.round(m.net*g/100+m.pf);return{...b,...m,g,rev,rp:rev/m.net*100}});st.out={rows,extra:mis.filter(m=>!base.some(b=>b.phc===m.phc)).length}}
+  else st.out={rows:ab.map(a=>({...a,gmv:a.os/12*1e7}))}}
+ function draw(){const F=FILES[st.mode],all=F.every(f=>st.got[f[0]]);
+  E.innerHTML=`<div class="imps">${F.map(f=>`<div class="imp2${st.got[f[0]]?' ok':''}"><b>${f[1]}</b><span class="fn">${st.got[f[0]]?f[2]:'No file imported'}</span><span class="small">${st.got[f[0]]?f[3]:'Excel file'}</span><button class="g" data-f="${f[0]}" style="margin-top:6px;align-self:flex-start">${st.got[f[0]]?'Replace':'Import'}</button></div>`).join('')}</div>
+  <div class="row" style="margin:0"><button class="g" id="eall">Import all sample files</button><button class="p" id="ego"${all?'':' disabled'}>Map and calculate</button></div><div id="eo"></div>`;
+  E.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.got[b.dataset.f]=1;st.out=null;draw()});
+  q('#eall').onclick=()=>{F.forEach(f=>st.got[f[0]]=1);st.out=null;draw()};
+  q('#ego').onclick=()=>{calc();out()};if(st.out)out()}
+ function out(){const O=q('#eo');
+  if(st.mode==='abcdl'){const t=st.out.rows.reduce((a,r)=>a+r.gmv,0);O.innerHTML=`<p class="msg">6 of 6 LANs mapped · Ops GMV filled in the Base file</p><div class="panel" style="margin-top:12px"><div class="scroll"><table><thead><tr><th>LAN no</th><th class="num">Avg O/s (₹ Cr)</th><th class="num">Ops GMV</th></tr></thead><tbody>${st.out.rows.map(r=>`<tr><td>${r.lan}</td><td class="num">${r.os.toFixed(2)}</td><td class="num nw">${inr(r.gmv)}</td></tr>`).join('')}<tr class="sumr"><td>Total</td><td class="num">${st.out.rows.reduce((a,r)=>a+r.os,0).toFixed(2)}</td><td class="num">${inr(t)}</td></tr></tbody></table></div><p class="small" style="margin:10px 0 0">Ops GMV = Avg O/s in Cr ÷ 12 × 1 Cr</p></div><div class="row" style="margin-top:12px"><button class="g" id="ecp">Copy updated Base as CSV</button></div>`;
+   q('#ecp').onclick=e=>cp(e.target,'LAN no,Avg O/s Cr,Ops GMV\n'+st.out.rows.map(r=>[r.lan,r.os,Math.round(r.gmv)].join(',')).join('\n'));return}
+  const rows=st.out.rows,ok=rows.filter(r=>!r.miss),tn=ok.reduce((a,r)=>a+r.net,0),tr=ok.reduce((a,r)=>a+r.rev,0);
+  O.innerHTML=`<p class="msg">${ok.length} of ${rows.length} Base rows matched on Product_Holding_Code · ${rows.length-ok.length} not in MIS · ${st.out.extra} MIS row not in Base</p><div class="tabs2">${[['base','Updated Base'],['sum','Summary by product'],['grid','Revenue grid']].map(([k,l])=>`<button data-t="${k}" class="${st.tab===k?'on':''}">${l}</button>`).join('')}</div><div class="panel" id="et"></div><div class="row" style="margin-top:12px"><button class="g" id="ecp">Copy updated Base as CSV</button></div>`;
+  const tab=()=>{const T=q('#et');O.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===st.tab));
+   if(st.tab==='base')T.innerHTML=`<div class="scroll"><table><thead><tr><th>Finverse_ID</th><th>Product_Holding_Code</th><th>Product</th><th>Scheme</th><th>Current status</th><th class="num">ROI</th><th class="num">Tenor</th><th class="num">PF</th><th class="num">Insurance</th><th class="num">Net disbursement</th><th>Product code</th><th class="num">Revenue</th><th class="num">Revenue %</th></tr></thead><tbody>${rows.map(r=>r.miss?`<tr class="miss"><td>${r.fid}</td><td>${r.phc}</td><td>${r.prod}</td><td colspan="10">Not found in ABCD MIS</td></tr>`:`<tr><td>${r.fid}</td><td>${r.phc}</td><td>${r.prod}</td><td class="nw">${r.sch}</td><td class="nw">${r.stt}</td><td class="num nw">${r.roi.toFixed(2)}%</td><td class="num nw">${r.ten}</td><td class="num nw">${inr(r.pf)}</td><td class="num nw">${inr(r.ins)}</td><td class="num nw">${inr(r.net)}</td><td class="nw">${r.pc}</td><td class="num nw">${inr(r.rev)}</td><td class="num nw">${r.rp.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin:10px 0 0">Shaded cells were filled by the engine.</p>`;
+   else if(st.tab==='sum')T.innerHTML=`<div class="scroll"><table><thead><tr><th>Product</th><th class="num">Cases</th><th class="num">Net disbursement</th><th class="num">Revenue</th><th class="num">Revenue %</th></tr></thead><tbody>${PR.map(p=>{const a=ok.filter(r=>r.prod===p),n=a.reduce((x,r)=>x+r.net,0),v=a.reduce((x,r)=>x+r.rev,0);return `<tr><td>${p}</td><td class="num">${a.length}</td><td class="num">${inr(n)}</td><td class="num">${inr(v)}</td><td class="num">${n?(v/n*100).toFixed(2)+'%':'—'}</td></tr>`}).join('')}<tr class="sumr"><td>Total</td><td class="num">${ok.length}</td><td class="num">${inr(tn)}</td><td class="num">${inr(tr)}</td><td class="num">${(tr/tn*100).toFixed(2)}%</td></tr></tbody></table></div>`;
+   else T.innerHTML=`<div class="scroll"><table><thead><tr><th>Product</th><th>ROI band</th><th class="num">Revenue rate</th></tr></thead><tbody>${PR.map(p=>GR[p].map((g,i)=>`<tr><td>${i?'':p}</td><td>${i?'ROI '+GR[p][0][0]+'% and above':'ROI below '+g[0]+'%'}</td><td class="num">${g[1].toFixed(2)}% of net disbursement</td></tr>`).join('')).join('')}</tbody></table></div><p class="small" style="margin:10px 0 0">Revenue = net disbursement × grid rate + PF. Sample grid.</p>`};
+  O.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;tab()});tab();
+  q('#ecp').onclick=e=>cp(e.target,'Finverse_ID,Product_Holding_Code,Product,Scheme,Status,ROI,Tenor,PF,Insurance,Net,Product code,Revenue,Revenue %\n'+rows.map(r=>r.miss?[r.fid,r.phc,r.prod].join(','):[r.fid,r.phc,r.prod,r.sch,r.stt,r.roi,r.ten,r.pf,r.ins,r.net,r.pc,r.rev,r.rp.toFixed(2)].join(',')).join('\n'))}
+ const cp=(b,t)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}};
  draw();
 }
 
-/* ---------- Payout engine ---------- */
-function demoEng(el){
- const grid={BL:.02,DL:.015,Hybrid:.0175,STUL:.025};
- const lob=[{k:'FV10231',dis:1250000},{k:'PH-77812',dis:3400000},{k:'ALT-5521',dis:860000},{k:'FV10477',dis:2150000},{k:'PH-77990',dis:4700000},{k:'FV10999',dis:990000}];
- const base=[{fid:'FV10231',phc:'PH-77001',alt:'ALT-5100',prod:'BL'},{fid:'FV10302',phc:'PH-77812',alt:'ALT-5202',prod:'DL'},{fid:'FV10355',phc:'PH-77850',alt:'ALT-5521',prod:'Hybrid'},{fid:'FV10477',phc:'PH-77901',alt:'ALT-5600',prod:'STUL'},{fid:'FV10510',phc:'PH-77990',alt:'ALT-5733',prod:'BL'},{fid:'FV10620',phc:'PH-78011',alt:'ALT-5801',prod:'DL'}];
- const abcdl=[{lan:'LAN0091',os:3.6},{lan:'LAN0144',os:1.8},{lan:'LAN0170',os:5.1},{lan:'LAN0203',os:2.4}];
- el.innerHTML=`<div class="row"><label>Calculation<select id="em"><option value="g">BL / DL / Hybrid / STUL</option><option value="a">ABCDL (from Outstanding MIS)</option></select></label><button id="erun">Map &amp; calculate</button></div><div id="ein"></div><div id="eout" style="margin-top:16px"></div>`;
- const showIn=()=>{const m=$('#em',el).value;$('#eout',el).innerHTML='';
-  $('#ein',el).innerHTML=m==='g'?`<div class="two"><div><b>LOB file</b><div class="scroll"><table><thead><tr><th>Application / LAN / Deal</th><th class="num">Disbursed</th></tr></thead><tbody>${lob.map(x=>`<tr><td>${x.k}</td><td class="num">${inr(x.dis)}</td></tr>`).join('')}</tbody></table></div></div><div><b>Base file</b><div class="scroll"><table><thead><tr><th>Finverse_ID</th><th>Product_Holding</th><th>Alt_Code</th><th>Prod</th></tr></thead><tbody>${base.map(x=>`<tr><td>${x.fid}</td><td>${x.phc}</td><td>${x.alt}</td><td>${x.prod}</td></tr>`).join('')}</tbody></table></div></div></div><p class="small">Revenue grid: BL 2.00%, DL 1.50%, Hybrid 1.75%, STUL 2.50%.</p>`
-  :`<b>ABCDL Outstanding MIS</b><div class="scroll"><table><thead><tr><th>LAN no</th><th class="num">Avg O/s (₹ Cr)</th></tr></thead><tbody>${abcdl.map(x=>`<tr><td>${x.lan}</td><td class="num">${x.os.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><p class="small">GMV = Avg O/s in Cr ÷ 12 × 1 Cr, mapped into the Base file's Ops GMV column. Revenue at 1.25%.</p>`};
- showIn();$('#em',el).onchange=showIn;
- $('#erun',el).onclick=()=>{const m=$('#em',el).value;let out;
-  if(m==='g'){let tg=0,tr=0;const rows=base.map(b=>{const hit=lob.find(l=>l.k===b.fid||l.k===b.phc||l.k===b.alt);const on=hit?(hit.k===b.fid?'Finverse_ID':hit.k===b.phc?'Product_Holding':'Alt_Code'):'';const g=hit?hit.dis:0,rv=g*grid[b.prod];tg+=g;tr+=rv;return{b,on,g,rv}});
-   out=`<div class="kp"><div><b>${rows.filter(x=>x.on).length} / ${base.length}</b><span>base rows matched</span></div><div><b>${inr(tg)}</b><span>GMV mapped</span></div><div><b>${inr(tr)}</b><span>revenue</span></div><div><b>${(tr/tg*100).toFixed(2)}%</b><span>revenue %</span></div></div><b>Updated Base file</b><div class="scroll"><table><thead><tr><th>Finverse_ID</th><th>Prod</th><th>Matched on</th><th class="num">GMV</th><th class="num">Revenue</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.on?'hl':''}"><td>${x.b.fid}</td><td>${x.b.prod}</td><td>${x.on||'<span class="small">No match</span>'}</td><td class="num">${x.on?inr(x.g):'—'}</td><td class="num">${x.on?inr(x.rv):'—'}</td></tr>`).join('')}</tbody></table></div>`}
-  else{let tg=0;const rows=abcdl.map(x=>{const g=x.os/12*1e7;tg+=g;return{...x,g}});
-   out=`<div class="kp"><div><b>${rows.length}</b><span>LANs mapped</span></div><div><b>${inr(tg)}</b><span>Ops GMV</span></div><div><b>${inr(tg*.0125)}</b><span>revenue</span></div></div><div class="scroll"><table><thead><tr><th>LAN no</th><th class="num">Avg O/s (Cr)</th><th class="num">Ops GMV</th><th class="num">Revenue</th></tr></thead><tbody>${rows.map(x=>`<tr class="hl"><td>${x.lan}</td><td class="num">${x.os.toFixed(2)}</td><td class="num">${inr(x.g)}</td><td class="num">${inr(x.g*.0125)}</td></tr>`).join('')}</tbody></table></div>`}
-  $('#eout',el).innerHTML=out};
-}
-
-/* ---------- RP onboarding (Power BI) ---------- */
-function demoRP(el){
+/* ---------- RP onboarding (Power BI) app ---------- */
+function rpApp(root){
  const Z=['West','North','South','East'],M=['Jul','Aug','Sep','Oct','Nov','Dec'],S=['Applied','Docs submitted','Verified','Agreement signed','Code activated'],conv=[1,.82,.68,.6,.54];
- rnd=5;const data=[];Z.forEach((z,zi)=>M.forEach((m,mi)=>{const a=Math.round(60+zi*-8+mi*9+r()*30);data.push({z,m,st:conv.map((c,i)=>Math.round(a*c*(i?.92+r()*.12:1)))})}));
+ let s=5;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ const data=[];Z.forEach((z,zi)=>M.forEach((m,mi)=>{const a=Math.round(60-zi*8+mi*9+R()*30);data.push({z,m,st:conv.map((c,i)=>Math.round(a*c*(i?.92+R()*.12:1)))})}));
  data.forEach(d=>{for(let i=1;i<5;i++)d.st[i]=Math.min(d.st[i],d.st[i-1])});
- el.innerHTML=`<div class="pbi"><div class="ph"><b>RP Onboarding Dashboard</b><label class="small" style="color:#fff;display:flex;gap:6px;align-items:center">Zone<select id="rz" style="width:auto;min-height:36px">${['All',...Z].map(z=>`<option>${z}</option>`).join('')}</select></label><label class="small" style="color:#fff;display:flex;gap:6px;align-items:center">Month<select id="rm" style="width:auto;min-height:36px">${['All',...M].map(m=>`<option>${m}</option>`).join('')}</select></label></div>
- <div class="pb"><div class="kp" id="rk"></div><div class="two"><div><b>Onboarding funnel</b><div class="fun" id="rf" style="margin-top:10px"></div></div><div><b>Codes activated by month</b><div class="cols" id="rc" style="margin-top:10px"></div><div class="lbl" id="rl" style="margin-top:4px"></div></div></div>
- <b style="display:block;margin-top:16px">Zone split</b><div class="scroll"><table><thead><tr><th>Zone</th><th class="num">Applied</th><th class="num">Verified</th><th class="num">Activated</th><th class="num">Conversion</th></tr></thead><tbody id="rt"></tbody></table></div>
- <p class="small" style="margin:10px 0 0">Data refresh: Excel on OneDrive · sample data</p></div></div>`;
- const draw=()=>{const z=$('#rz',el).value,m=$('#rm',el).value,D=data.filter(d=>(z==='All'||d.z===z)&&(m==='All'||d.m===m)),tot=i=>D.reduce((t,d)=>t+d.st[i],0);
-  const ap=tot(0),ac=tot(4);
-  $('#rk',el).innerHTML=`<div><b>${ap.toLocaleString('en-IN')}</b><span>applications</span></div><div><b>${ac.toLocaleString('en-IN')}</b><span>codes activated</span></div><div><b>${(ac/ap*100).toFixed(1)}%</b><span>conversion</span></div><div><b>${(tot(1)-tot(2)).toLocaleString('en-IN')}</b><span>pending verification</span></div>`;
-  $('#rf',el).innerHTML=S.map((s,i)=>`<div><span>${s}</span><i style="width:${tot(i)/ap*100}%"></i><span class="num">${tot(i).toLocaleString('en-IN')}</span></div>`).join('');
+ const AR={West:['Andheri','Thane','Vashi','Pune','Nashik'],North:['Delhi','Noida','Jaipur','Lucknow'],South:['Bengaluru','Chennai','Hyderabad','Kochi'],East:['Kolkata','Patna','Guwahati','Ranchi']},SF=['Finserv','Loan Point','Credit Hub','Capital','Advisors','Associates'];
+ const today=new Date();const RP=Array.from({length:60},(_,i)=>{const z=Z[Math.floor(R()*4)],k=Math.min(4,Math.floor(R()*5.4)),ago=3+Math.floor(R()*85),d=new Date(today.getTime()-ago*864e5);return{code:'RP-'+(30101+i),n:AR[z][Math.floor(R()*AR[z].length)]+' '+SF[Math.floor(R()*SF.length)],z,k,ap:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),days:k===4?0:1+Math.floor(R()*Math.min(ago,20))}});
+ let pg='ov',z='All',m='All',sq='',sf='all';
+ root.innerHTML=`<div class="pbx"><div class="rep" id="rr"></div><div class="pt"><button data-p="ov">Overview</button><button data-p="pl">Partner list</button><span>Excel on OneDrive · sample data</span></div></div>`;
+ const RR=root.querySelector('#rr');root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pg=b.dataset.p;show()});
+ const head=`<div class="ph"><b>RP Onboarding Dashboard</b><label class="small" style="color:#fff;display:flex;gap:6px;align-items:center">Zone<select id="rz" style="width:auto;min-height:36px">${['All',...Z].map(x=>`<option${x===z?' selected':''}>${x}</option>`).join('')}</select></label><label class="small" style="color:#fff;display:flex;gap:6px;align-items:center">Month<select id="rm" style="width:auto;min-height:36px">${['All',...M].map(x=>`<option${x===m?' selected':''}>${x}</option>`).join('')}</select></label></div>`;
+ function show(){root.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===pg));
+  if(pg==='ov'){RR.innerHTML=`<div class="pbi">${head}<div class="pb"><div class="kp" id="rk"></div><div class="two"><div><b>Onboarding funnel</b><div class="fun" id="rf" style="margin-top:10px"></div></div><div><b>Codes activated by month</b><div class="cols" id="rc" style="margin-top:10px"></div><div class="lbl" id="rl" style="margin-top:4px"></div></div></div><b style="display:block;margin-top:16px">Zone split</b><div class="scroll"><table><thead><tr><th>Zone</th><th class="num">Applied</th><th class="num">Verified</th><th class="num">Activated</th><th class="num">Conversion</th></tr></thead><tbody id="rt"></tbody></table></div></div></div>`;
+   RR.querySelector('#rz').onchange=e=>{z=e.target.value;ov()};RR.querySelector('#rm').onchange=e=>{m=e.target.value;ov()};ov()}
+  else{RR.innerHTML=`<div class="pbi"><div class="ph"><b>Partner list</b></div><div class="pb"><div class="row"><label>Search<input id="ps2" placeholder="Partner or RP code" value="${esc(sq)}"></label><label style="flex:0 1 220px">Stage<select id="pst"><option value="all">All stages</option>${S.map((x,i)=>`<option value="${i}"${String(i)===sf?' selected':''}>${x}</option>`).join('')}</select></label></div><div class="scroll"><table><thead><tr><th>RP</th><th>Zone</th><th>Applied</th><th>Stage</th><th class="num">Days in stage</th></tr></thead><tbody id="pl2"></tbody></table></div><p class="small" id="pc2" style="margin:10px 0 0"></p></div></div>`;
+   const dl=()=>{const a=RP.filter(r=>(sf==='all'||r.k===+sf)&&(!sq||(r.n+' '+r.code).toLowerCase().includes(sq.toLowerCase())));RR.querySelector('#pl2').innerHTML=a.map(r=>`<tr><td>${r.code} · ${r.n}</td><td>${r.z}</td><td>${r.ap}</td><td><span class="stg${r.k===4?' d':''}">${S[r.k]}</span></td><td class="num">${r.k===4?'—':r.days}</td></tr>`).join('')||'<tr><td colspan="5" class="small">No partners match.</td></tr>';RR.querySelector('#pc2').textContent=a.length+' of '+RP.length+' partners'};
+   RR.querySelector('#ps2').oninput=e=>{sq=e.target.value;dl()};RR.querySelector('#pst').onchange=e=>{sf=e.target.value;dl()};dl()}}
+ function ov(){const D=data.filter(d=>(z==='All'||d.z===z)&&(m==='All'||d.m===m)),tot=i=>D.reduce((t,d)=>t+d.st[i],0),ap=tot(0),ac=tot(4),Q=x=>RR.querySelector(x);
+  Q('#rk').innerHTML=`<div><b>${ap.toLocaleString('en-IN')}</b><span>applications</span></div><div><b>${ac.toLocaleString('en-IN')}</b><span>codes activated</span></div><div><b>${(ac/ap*100).toFixed(1)}%</b><span>conversion</span></div><div><b>${(tot(1)-tot(2)).toLocaleString('en-IN')}</b><span>pending verification</span></div>`;
+  Q('#rf').innerHTML=S.map((x,i)=>`<div><span>${x}</span><i style="width:${tot(i)/ap*100}%"></i><span class="num">${tot(i).toLocaleString('en-IN')}</span></div>`).join('');
   const DM=data.filter(d=>z==='All'||d.z===z),mv=M.map(mm=>DM.filter(d=>d.m===mm).reduce((t,d)=>t+d.st[4],0)),mx=Math.max(...mv);
-  $('#rc',el).innerHTML=mv.map((v,i)=>`<div><span>${v}</span><i class="${M[i]===m?'y':''}" style="height:${v/mx*85}%"></i></div>`).join('');
-  $('#rl',el).innerHTML=M.map(x=>`<span>${x}</span>`).join('');
-  $('#rt',el).innerHTML=Z.map(zz=>{const d=data.filter(x=>x.z===zz&&(m==='All'||x.m===m)),t=i=>d.reduce((a,x)=>a+x.st[i],0);return `<tr class="${zz===z?'hl':''}"><td>${zz}</td><td class="num">${t(0)}</td><td class="num">${t(2)}</td><td class="num">${t(4)}</td><td class="num">${(t(4)/t(0)*100).toFixed(1)}%</td></tr>`}).join('')};
- draw();$('#rz',el).onchange=draw;$('#rm',el).onchange=draw;
+  Q('#rc').innerHTML=mv.map((v,i)=>`<div><span>${v}</span><i class="${M[i]===m?'y':''}" style="height:${v/mx*85}%"></i></div>`).join('');Q('#rl').innerHTML=M.map(x=>`<span>${x}</span>`).join('');
+  Q('#rt').innerHTML=Z.map(zz=>{const d=data.filter(x=>x.z===zz&&(m==='All'||x.m===m)),t=i=>d.reduce((a,x)=>a+x.st[i],0);return `<tr class="${zz===z?'hl':''}"><td>${zz}</td><td class="num">${t(0)}</td><td class="num">${t(2)}</td><td class="num">${t(4)}</td><td class="num">${(t(4)/t(0)*100).toFixed(1)}%</td></tr>`}).join('')}
+ show();
 }
 
-
-/* ---------- Tijori ---------- */
-function demoTij(el){
- el.innerHTML=`<div class="two"><div><label style="display:grid;gap:4px;font-weight:600;font-size:14px">Your note<textarea id="tt" rows="4">Passport scan is in Documents/2026. Locker no. is with Mom.</textarea></label>
- <label style="display:grid;gap:4px;font-weight:600;font-size:14px;margin-top:10px">Password<input id="tp" type="password" value="tijori-demo" autocomplete="off"></label>
- <div class="row" style="margin-top:12px"><button id="te">Encrypt</button><button class="ghost" id="td">Decrypt</button></div></div>
- <div><b>What the server stores</b><div class="out" id="to" style="margin-top:6px">Press Encrypt.</div><b style="display:block;margin-top:12px">Decrypted back</b><div class="out" id="tr" style="margin-top:6px">—</div><p class="small">AES-256-GCM with a PBKDF2 key (100,000 rounds), run in your browser. Try a wrong password.</p></div></div>`;
- const enc=new TextEncoder(),dec=new TextDecoder();let blob=null;
- const b64=u=>btoa(String.fromCharCode(...u)),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- const key=async(pw,salt)=>{const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
- $('#te',el).onclick=async()=>{try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await key($('#tp',el).value,salt);const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode($('#tt',el).value)));blob=b64(salt)+'.'+b64(iv)+'.'+b64(c);$('#to',el).textContent=blob;$('#tr',el).textContent='—'}catch(e){$('#to',el).textContent='Encryption is not available in this browser.'}};
- $('#td',el).onclick=async()=>{if(!blob){$('#tr',el).textContent='Encrypt something first.';return}const[s,i,c]=blob.split('.').map(unb);try{const k=await key($('#tp',el).value,s);$('#tr',el).textContent=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:i},k,c))}catch(e){$('#tr',el).textContent='Wrong password — the data stays locked.'}};
+/* ---------- Tijori app ---------- */
+function tijoriApp(root){
+ const PW='tijori-demo',te=new TextEncoder(),td=new TextDecoder(),C=window.crypto&&crypto.subtle;
+ if(!C){root.innerHTML='<div class="tj"><div class="lock"><div class="lockc">This browser does not allow in-page encryption, so the demo cannot run here.</div></div></div>';return}
+ const salt=crypto.getRandomValues(new Uint8Array(16)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+ const derive=async pw=>{const k=await C.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return C.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+ const enc=async(k,b)=>{const iv=rnd(12);return{iv,ct:new Uint8Array(await C.encrypt({name:'AES-GCM',iv},k,b))}};
+ const dec=async(k,f)=>new Uint8Array(await C.decrypt({name:'AES-GCM',iv:f.iv},k,f.ct));
+ const b64=u=>{let s='';for(let i=0;i<Math.min(u.length,120);i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+ const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
+ const svgA='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#ffcf7a"/><circle cx="300" cy="78" r="38" fill="#fff4c9"/><rect y="160" width="400" height="100" fill="#2a7fb8"/><path d="M0 160 Q100 142 200 162 T400 156 V260 H0Z" fill="#3d97cf"/><path d="M0 220 Q140 200 400 228 V260 H0Z" fill="#f1d9a7"/><path d="M60 220 l10 -60 l6 0 l-8 60z" fill="#6b4a2b"/><path d="M73 160 q-30 -8 -44 6 q24 -4 44 -2 q-20 -20 -40 -16 q26 2 40 12 q4 -26 -14 -40 q20 12 20 36z" fill="#2f7d4f"/></svg>';
+ const svgB='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#cfe3f5"/><path d="M0 200 L90 90 L150 150 L230 60 L320 160 L400 110 V260 H0Z" fill="#4c6b5c"/><path d="M0 230 L120 150 L210 210 L300 140 L400 200 V260 H0Z" fill="#2f4d3f"/><path d="M230 60 L250 84 L238 80 L226 90 L214 78Z" fill="#fff"/><circle cx="70" cy="60" r="22" fill="#fff8de"/></svg>';
+ const SAMPLE=[['Goa_beach.svg','photo','image/svg+xml',te.encode(svgA)],['Sahyadri_trek.svg','photo','image/svg+xml',te.encode(svgB)],['Notes.txt','doc','text/plain',te.encode('Passport renewal due in March.\nLocker key is in the blue folder.\nChange the Wi-Fi password every 3 months.')],['Birthday_2025.mp4','video','video/mp4',rnd(4096),48234112],['Rent_agreement.pdf','doc','application/pdf',rnd(2048),812345],['Diwali_family.jpg','photo','image/jpeg',rnd(2048),3417088]];
+ const files=[],links=[];let key=null,ver=null,cat='all',sel=-1,q='',ready=false;
+ (async()=>{const k=await derive(PW);ver=await enc(k,te.encode('tijori'));for(const[n,c,t,d,sz]of SAMPLE){const e=await enc(k,d);files.push({n,c,t,size:sz||d.length,real:!sz,...e,at:'Sample'})}ready=true})();
+ const shell=()=>{root.innerHTML=`<div class="tj"><aside><div class="logo"><i></i>Tijori</div>${[['all','All files'],['photo','Photos'],['video','Videos'],['doc','Documents'],['links','Shared links']].map(([k,l])=>`<button class="ni" data-c="${k}">${l}<small data-n="${k}"></small></button>`).join('')}<div class="meter"><span id="mt2"></span><div><i id="mi2"></i></div></div></aside><div><div class="top"><input type="search" id="tq" placeholder="Search your files" aria-label="Search files"><label class="p" tabindex="-1">Upload<input type="file" id="tu" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="g" id="tl">Lock</button></div><div class="bd" id="tb2"></div></div></div>`;
+  root.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;sel=-1;list()});
+  root.querySelector('#tq').oninput=e=>{q=e.target.value;sel=-1;list()};root.querySelector('#tl').onclick=()=>{key=null;sel=-1;lock()};
+  root.querySelector('#tu').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){if(f.size>25e6){toast(f.name+' is over 25 MB — try a smaller file in the demo');continue}const d=new Uint8Array(await f.arrayBuffer()),x=await enc(key,d),c=f.type.startsWith('image/')?'photo':f.type.startsWith('video/')?'video':'doc';files.unshift({n:f.name,c,t:f.type||'application/octet-stream',size:f.size,real:true,...x,at:'Uploaded '+now().slice(0,5)});sel=0}cat=fs.length?'all':cat;list()};list()};
+ const toast=t=>{const b=root.querySelector('#tb2');b.insertAdjacentHTML('afterbegin',`<p class="err" style="margin:0 0 10px">${esc(t)}</p>`)};
+ function lock(){root.innerHTML=`<div class="tj"><div class="lock"><div class="lockc"><div class="safe"><i></i></div><h3 style="margin:0 0 6px;font-size:22px;color:#f3d27a">Unlock Tijori</h3><p style="margin:0 0 16px;color:#a89f90;font-size:14px">Your password turns into the key that decrypts your files.</p><input type="password" id="tpw" value="${PW}" aria-label="Vault password" autocomplete="off"><button class="p" id="tun" style="width:100%;justify-content:center;margin-top:10px">Unlock</button><p class="err" id="ter"></p><p class="small" style="color:#a89f90;margin:0">Demo password: ${PW}</p></div></div></div>`;
+  const go=async()=>{const b=root.querySelector('#tun');b.disabled=true;b.textContent='Unlocking…';while(!ready)await new Promise(r=>setTimeout(r,50));try{const k=await derive(root.querySelector('#tpw').value);await dec(k,ver);key=k;shell()}catch(e){root.querySelector('#ter').textContent='Wrong password — the vault stays locked.';b.disabled=false;b.textContent='Unlock'}};
+  root.querySelector('#tun').onclick=go;root.querySelector('#tpw').onkeydown=e=>{if(e.key==='Enter')go()}}
+ const TH={photo:['#7fb6e0','IMG'],video:['#d98b6a','VID'],doc:['#c9a227','DOC']};
+ function list(){root.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+  const cnt={all:files.length,photo:0,video:0,doc:0,links:links.length};files.forEach(f=>cnt[f.c]++);root.querySelectorAll('[data-n]').forEach(e=>e.textContent=cnt[e.dataset.n]||'');
+  const used=files.reduce((a,f)=>a+f.size,0);root.querySelector('#mt2').textContent=fmt(used)+' of 50 GB used';root.querySelector('#mi2').style.width=Math.max(2,used/5e10*100)+'%';
+  const B=root.querySelector('#tb2');
+  if(cat==='links'){B.innerHTML=links.length?links.map(l=>`<div class="lk"><b>${esc(l.n)}</b><code>${l.url}</code><span class="chip">Expires in ${l.exp}</span></div>`).join(''):'<p style="color:#a89f90;margin:0">No shared links yet. Open a file and press Create share link.</p>';return}
+  const a=files.filter(f=>(cat==='all'||f.c===cat)&&(!q||f.n.toLowerCase().includes(q.toLowerCase())));
+  B.innerHTML=`<div class="grid">${a.map(f=>{const i=files.indexOf(f);return `<button class="fc${i===sel?' sel':''}" data-i="${i}"><span class="thb" style="background:${TH[f.c][0]}">${TH[f.c][1]}</span><span class="n"></span><small>${fmt(f.size)} · encrypted</small></button>`}).join('')}</div>${a.length?'':'<p style="color:#a89f90">No files here yet.</p>'}<div id="td2"></div>`;
+  B.querySelectorAll('.fc').forEach(b=>{b.querySelector('.n').textContent=files[+b.dataset.i].n;b.onclick=()=>{sel=+b.dataset.i;B.querySelectorAll('.fc').forEach(x=>x.classList.toggle('sel',x===b));detail()}});
+  if(sel>=0&&a.includes(files[sel]))detail()}
+ async function detail(){const f=files[sel],D=root.querySelector('#td2');D.innerHTML=`<div class="det"><div><div class="pv2" id="tp2">Decrypting…</div></div><div><h3 style="margin:0 0 4px;font-size:19px;overflow-wrap:anywhere" id="tn2"></h3><p class="small" style="color:#a89f90;margin:0 0 10px">${fmt(f.size)} · ${f.at} · <span class="chip">AES-256-GCM</span></p><b style="font-size:14px">What is stored on disk</b><div class="cipher">${b64(f.ct)}…</div><div class="row" style="margin:0;align-items:end"><label style="flex:1 1 120px;display:grid;gap:4px;font-size:13px;font-weight:600">Link expires in<select id="tex"><option>1 day</option><option selected>7 days</option><option>30 days</option></select></label><button class="p" id="tsh">Create share link</button></div><div id="tsl"></div></div></div>`;
+  D.querySelector('#tn2').textContent=f.n;
+  D.querySelector('#tsh').onclick=()=>{const h=[...rnd(6)].map(x=>x.toString(16).padStart(2,'0')).join(''),url='https://tijori.local/s/'+h,exp=D.querySelector('#tex').value;links.unshift({n:f.n,url,exp});root.querySelector('[data-n=links]').textContent=links.length;
+   D.querySelector('#tsl').innerHTML=`<div class="lk" style="margin-top:12px"><code>${url}</code><button class="g" id="tcp" style="min-height:36px;padding:0 12px">Copy</button></div>`;D.querySelector('#tcp').onclick=e=>{try{navigator.clipboard.writeText(url).then(()=>e.target.textContent='Copied',()=>e.target.textContent='Copy blocked')}catch(x){e.target.textContent='Copy blocked'}}};
+  const P2=D.querySelector('#tp2');try{const d=await dec(key,f);if(!f.real){P2.textContent='Decrypted '+fmt(f.size)+' — preview opens in the full app.';return}
+   if(f.c==='photo'||f.c==='video'){const u=URL.createObjectURL(new Blob([d],{type:f.t}));const el=document.createElement(f.c==='photo'?'img':'video');el.src=u;if(f.c==='video')el.controls=true;el.alt=f.n;P2.textContent='';P2.appendChild(el)}
+   else if(f.t.startsWith('text/')||/\.(txt|csv|md|json)$/i.test(f.n)){const p=document.createElement('pre');p.textContent=td.decode(d.slice(0,4000));P2.textContent='';P2.appendChild(p)}
+   else P2.textContent='Decrypted '+fmt(f.size)+' — no preview for this file type.'}catch(e){P2.textContent='Could not decrypt this file.'}}
+ lock();
 }
 
 /* ---------- Cancer detection ---------- */
@@ -498,7 +779,230 @@ function demoDna(el){
 }
 
 
-const h=location.hash.slice(1);if(P.some(p=>p.id===h))openDemo(h,'cs');
+/* ---------- Payvora app ---------- */
+function payvora(root){
+ const T=[],lt=(f,ms)=>T.push(setTimeout(f,ms)),ct=()=>{T.forEach(clearTimeout);T.length=0};
+ const LOB=['BL','DL','Hybrid','STUL'],REV={BL:2,DL:1.5,Hybrid:1.75,STUL:2.5};
+ const G={BL:[[25,.5],[50,.75],[100,1],[1e9,1.25]],DL:[[10,.6],[25,.8],[50,1],[1e9,1.2]],Hybrid:[[25,.55],[50,.8],[100,1.05],[1e9,1.3]],STUL:[[10,.75],[25,1],[50,1.25],[1e9,1.5]]};
+ const Z={West:['Andheri','Thane','Vashi','Borivali','Powai','Kurla','Dadar','Malad','Pune','Nashik','Kalyan','Panvel'],North:['Delhi','Noida','Gurugram','Jaipur','Lucknow','Chandigarh'],South:['Bengaluru','Chennai','Hyderabad','Kochi','Coimbatore'],East:['Kolkata','Bhubaneswar','Patna','Guwahati','Ranchi']};
+ const SUF=['Finserv','Loan Point','Credit Hub','Capital','Advisors','Money Desk','Associates','Fincorp','Lending Co','Partners'];
+ let s=97;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ const zn=Object.keys(Z),share=[.45,.2,.2,.15];
+ const H=[];zn.forEach(z=>[1,2].forEach(k=>['A','B','C'].forEach(c=>H.push({z,r:'RCSM '+z+' '+k,b:'BCSM '+z[0]+k+c,tgt:0,dis:0}))));
+ const PT=[];
+ for(let i=0;i<520;i++){let x=R(),zi=0,acc=share[0];while(x>acc&&zi<3)acc+=share[++zi];const z=zn[zi],hb=H.filter(h=>h.z===z);
+  PT.push({code:'RP-'+(10001+i),n:Z[z][Math.floor(R()*Z[z].length)]+' '+SUF[Math.floor(R()*SUF.length)],lob:LOB[Math.floor(R()*4)],z,h:hb[Math.floor(R()*hb.length)],dis:Math.round((3+R()**2*180)*10)/10,cases:1+Math.floor(R()*14)})}
+ PT.forEach(p=>p.h.dis+=p.dis);H.forEach(h=>h.tgt=Math.round(h.dis*(.8+R()*.5)));
+ const st={v:'dash',up:false,calc:false,mailed:0,dirty:false,q:'',lob:'all',pg:0,mq:'',mpg:0,sel:0,ranAt:'',sec:0};
+ const L=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:1})+' L',CR=n=>'₹'+(n/1e7).toFixed(2)+' Cr',sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+ const slabTxt=(l,i)=>{const g=G[l],lo=i?g[i-1][0]:0;return g[i][0]>1e8?'Above ₹'+lo+' L':(lo?'₹'+lo+'–'+g[i][0]+' L':'Up to ₹'+g[i][0]+' L')};
+ const KPI={BL:['10 or more cases in the cycle',p=>p.cases>=10,.10],DL:['₹25 L or more disbursed',p=>p.dis>=25,.15],Hybrid:['8 or more cases in the cycle',p=>p.cases>=8,.10],STUL:['12 or more cases in the cycle',p=>p.cases>=12,.20]};
+ const LOG=[];const log=(a,d)=>LOG.unshift({t:now(),a,d});
+ const calc=()=>PT.forEach(p=>{const sl=G[p.lob].find(t=>p.dis<=t[0]),k=KPI[p.lob];p.base=sl[1];p.bonus=k[1](p)?k[2]:0;p.rate=p.base+p.bonus;p.pay=p.dis*1e5*p.rate/100;p.rev=p.dis*1e5*REV[p.lob]/100;p.sent=''});
+ const NAV=[['dash','Dashboard'],['up','Upload data'],['grid','Payout grids'],['run','Payout run'],['hier','Hierarchy'],['mail','Statements & mail'],['log','Activity log'],['partner','Partner view']];
+ const signin=()=>{root.innerHTML=`<div class="pvl"><div class="pvlc"><div class="logo"><i>₹</i>Payvora</div><p style="margin:0 0 18px;color:#5c6b67">RP channel payout portal</p><label>Employee ID<input id="pid" value="ADMIN01" autocomplete="off"></label><label>Password<input id="ppw" type="password" value="payvora-demo" autocomplete="off"></label><button class="p" id="psi" style="width:100%;justify-content:center;margin-top:6px">Sign in</button><p class="small" style="margin:14px 0 0">Demo sign-in — details are filled in for you.</p><p class="small" style="margin:6px 0 0">Data is stored encrypted in payvora.rpdb</p></div></div>`;const go1=()=>{log('Signed in','ADMIN01');app()};root.querySelector('#psi').onclick=go1;root.querySelector('#ppw').onkeydown=e=>{if(e.key==='Enter')go1()}};
+ const app=()=>{root.innerHTML=`<div class="pv"><aside><div class="logo"><i>₹</i>Payvora</div>${NAV.map(([k,l])=>`<button class="ni" data-v="${k}">${l}<small data-b="${k}"></small></button>`).join('')}<div class="who">ADMIN01 · RP channel<br>Nov 2026 cycle<br><button class="ni" id="pso" style="padding:0;min-height:32px;color:#a9cfc6">Sign out</button></div></aside><div><div class="top"><h4 id="pvt"></h4><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip q">Encrypted · payvora.rpdb</span><span class="chip" id="pvs"></span></div></div><div class="bd" id="pvb"></div></div></div>`;
+ B=root.querySelector('#pvb');
+ root.querySelectorAll('.ni[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));root.querySelector('#pso').onclick=()=>{ct();log('Signed out','ADMIN01');signin()};go(st.v)};
+ let B;const q=x=>B.querySelector(x);
+ function go(v){ct();st.v=v;root.querySelectorAll('.ni').forEach(b=>b.classList.toggle('on',b.dataset.v===v));root.querySelector('#pvt').textContent=NAV.find(n=>n[0]===v)[1];
+  const bd={up:st.up?'✓':'',run:st.calc?'✓':'',mail:st.mailed?st.mailed+'/520':''};root.querySelectorAll('[data-b]').forEach(e=>e.textContent=bd[e.dataset.b]||'');
+  const ss=root.querySelector('#pvs');ss.textContent=st.mailed===520?'Cycle closed':st.calc?'Calculated · review':st.up?'Data uploaded':'Cycle open';ss.className='chip'+(st.mailed===520?'':' w');V[v]()}
+ const need=(msg,to,lbl)=>{B.innerHTML=`<div class="panel" style="text-align:center;padding:44px 16px"><p style="margin:0 0 14px;color:#5c6b67">${msg}</p><button class="p" id="nd">${lbl}</button></div>`;q('#nd').onclick=()=>go(to)};
+ const stepper=()=>`<div class="stp">${[['Upload data',st.up],['Calculate payout',st.calc],['Review',st.calc],['Mail statements',st.mailed===520]].map(([t,d])=>`<span class="${d?'d':''}">${d?'✓ ':''}${t}</span>`).join('')}</div>`;
+ const bars=(rows)=>{const mx=Math.max(...rows.map(r=>r[1]));return `<div class="bars">${rows.map(([k,v])=>`<div class="bar" style="grid-template-columns:70px minmax(0,1fr) 80px"><span>${k}</span><i style="width:${v/mx*100}%"></i><span class="num">${CR(v)}</span></div>`).join('')}</div>`};
+ const V={
+ dash(){if(!st.calc){B.innerHTML=stepper()+`<div class="panel"><h5>Nov 2026 cycle is open</h5><p style="margin:0 0 14px;color:#5c6b67">Upload this cycle's disbursement MIS, partner master and hierarchy mapping to start.</p><button class="p" id="d1">${st.up?'Go to payout run':'Upload data'}</button></div>`;q('#d1').onclick=()=>go(st.up?'run':'up');return}
+  const top=[...H].map(h=>({...h,ach:h.dis/h.tgt,pay:sum(PT.filter(p=>p.h===h),p=>p.pay)})).sort((a,b)=>b.ach-a.ach).slice(0,5);
+  B.innerHTML=stepper()+(st.dirty?'<div class="warn">Payout grids changed after this run. Re-run the payout to apply them.</div>':'')+`<div class="tiles"><div class="tile"><b>520</b><span>partners</span></div><div class="tile"><b>${CR(sum(PT,p=>p.dis*1e5))}</b><span>disbursed</span></div><div class="tile"><b>${CR(sum(PT,p=>p.pay))}</b><span>payout</span></div><div class="tile"><b>${CR(sum(PT,p=>p.rev))}</b><span>revenue</span></div><div class="tile"><b>${st.mailed}/520</b><span>statements mailed</span></div></div>
+  <div class="two"><div class="panel"><h5>Payout by LOB</h5>${bars(LOB.map(l=>[l,sum(PT.filter(p=>p.lob===l),p=>p.pay)]))}</div><div class="panel"><h5>Payout by zone</h5>${bars(zn.map(z=>[z,sum(PT.filter(p=>p.z===z),p=>p.pay)]))}</div></div>
+  <div class="panel"><h5>Top BCSMs by achievement</h5><div class="scroll"><table><thead><tr><th>BCSM</th><th>RCSM</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">Achievement</th></tr></thead><tbody>${top.map(h=>`<tr><td>${h.b}</td><td>${h.r}</td><td class="num">${L(h.tgt)}</td><td class="num">${L(Math.round(h.dis))}</td><td class="num"><span class="chip">${(h.ach*100).toFixed(0)}%</span></td></tr>`).join('')}</tbody></table></div></div>
+  <p class="small" style="margin:0">Payout run at ${st.ranAt} in ${st.sec.toFixed(1)} s</p>`},
+ up(){const F=[['Disbursement_MIS_Nov-2026.xlsx','520 disbursement rows'],['Partner_Master.xlsx','548 partners · 520 active'],['Hierarchy_Mapping.xlsx','24 BCSMs · 8 RCSMs · 4 zones']];
+  B.innerHTML=`<div class="panel"><h5>Cycle files</h5>${F.map((f,i)=>`<div class="file${st.up?' ok':''}" id="f${i}"><span class="fi">XLS</span><div><b>${f[0]}</b><span class="small">${st.up?f[1]:'Waiting for file'}</span></div><span class="chip${st.up?'':' q'}">${st.up?'Loaded':'Empty'}</span></div>`).join('')}
+  <div class="row" style="margin:14px 0 0"><button class="p" id="ul">${st.up?'Load again':'Load sample files'}</button></div></div><div id="uv"></div>`;
+  const val=()=>{q('#uv').innerHTML=`<div class="panel"><h5>Checks</h5><p class="ok2" style="margin:0 0 6px">✓ 520 of 520 disbursement rows matched to a partner</p><p class="ok2" style="margin:0 0 6px">✓ Every partner mapped to a BCSM, RCSM and zone</p><p class="ok2" style="margin:0 0 14px">✓ Every LOB has a payout grid</p><button class="p" id="gr">Continue to payout run</button></div>`;q('#gr').onclick=()=>go('run')};
+  if(st.up)val();
+  q('#ul').onclick=function(){this.disabled=true;q('#uv').innerHTML='';F.forEach((f,i)=>{const e=q('#f'+i);e.className='file';e.querySelector('.small').textContent='Uploading…';e.querySelector('.chip').className='chip q';e.querySelector('.chip').textContent='…'});
+   F.forEach((f,i)=>lt(()=>{const e=q('#f'+i);e.className='file ok';e.querySelector('.small').textContent=f[1];e.querySelector('.chip').className='chip';e.querySelector('.chip').textContent='Loaded';if(i===2){st.up=true;log('Uploaded cycle files','Disbursement MIS, partner master, hierarchy mapping · 520 rows matched');this.disabled=false;this.textContent='Load again';val();go2()}},450*(i+1)))};
+  const go2=()=>{root.querySelector('[data-b=up]').textContent='✓';const ss=root.querySelector('#pvs');if(!st.calc)ss.textContent='Data uploaded'}},
+ grid(){B.innerHTML=(st.dirty?'<div class="warn">Grids changed. Re-run the payout to apply them.</div>':'')+`<p style="margin:0 0 14px;color:#5c6b67">16 slabs across 4 LOBs. Change a rate and re-run the payout to see the effect.</p><div class="two">${LOB.map(l=>`<div class="panel"><h5>${l} grid</h5><table><thead><tr><th>Disbursement slab</th><th class="num">Payout %</th></tr></thead><tbody>${G[l].map((g,i)=>`<tr><td>${slabTxt(l,i)}</td><td class="num"><input class="gin" type="number" step="0.05" min="0" max="5" id="g-${l}-${i}" value="${g[1]}" aria-label="${l} ${slabTxt(l,i)} payout percent"></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+  <div class="panel"><h5>KPI conditions by LOB</h5><div class="scroll"><table><thead><tr><th>LOB</th><th>Condition</th><th class="num">Extra payout</th></tr></thead><tbody>${LOB.map(l=>`<tr><td>${l}</td><td>${KPI[l][0]}</td><td class="num">+${KPI[l][2].toFixed(2)}%</td></tr>`).join('')}</tbody></table></div></div>`;
+  B.querySelectorAll('.gin').forEach(e=>e.oninput=()=>{const[,l,i]=e.id.split('-');const v=parseFloat(e.value);if(!isNaN(v)){G[l][+i][1]=v;log('Payout grid changed',l+' · '+slabTxt(l,+i)+' → '+v+'%');if(st.calc&&!st.dirty){st.dirty=true;B.insertAdjacentHTML('afterbegin','<div class="warn">Grids changed. Re-run the payout to apply them.</div>')}}})},
+ run(){if(!st.up)return need('Upload this cycle\'s files before running the payout.','up','Upload data');
+  B.innerHTML=(st.dirty?'<div class="warn">Grids changed since the last run.</div>':'')+`<div class="panel"><h5>Payout calculation</h5><p style="margin:0;color:#5c6b67">Applies each LOB's slab grid and its own KPI condition to all 520 partners, and works out payout and revenue.</p><div class="prog"><i id="pb" style="width:${st.calc?100:0}%"></i></div><div class="row" style="justify-content:space-between;align-items:center;margin:0"><span class="small" id="pp">${st.calc?'520 / 520 partners · '+st.sec.toFixed(1)+' s':'0 / 520 partners'}</span><button class="p" id="rn">${st.calc?'Re-run payout':'Run payout'}</button></div></div><div id="rs"></div>`;
+  if(st.calc)res();
+  q('#rn').onclick=function(){this.disabled=true;q('#rs').innerHTML='';const t0=performance.now();let n=0;const tick=()=>{n=Math.min(520,n+40);q('#pb').style.width=n/5.2+'%';q('#pp').textContent=n+' / 520 partners';if(n<520)lt(tick,70);else{calc();st.calc=true;st.dirty=false;st.mailed=0;st.sec=(performance.now()-t0)/1000;st.ranAt=now();log('Payout run','520 partners · payout '+CR(sum(PT,p=>p.pay))+' · revenue '+CR(sum(PT,p=>p.rev)));q('#pp').textContent='520 / 520 partners · '+st.sec.toFixed(1)+' s';this.disabled=false;this.textContent='Re-run payout';B.querySelector('.warn')?.remove();
+   root.querySelector('[data-b=run]').textContent='✓';root.querySelector('[data-b=mail]').textContent='';const ss=root.querySelector('#pvs');ss.textContent='Calculated · review';ss.className='chip w';res()}};tick()};
+  function res(){q('#rs').innerHTML=`<div class="tiles"><div class="tile"><b>${CR(sum(PT,p=>p.pay))}</b><span>total payout</span></div><div class="tile"><b>${CR(sum(PT,p=>p.rev))}</b><span>revenue</span></div><div class="tile"><b>${PT.filter(p=>p.bonus).length}</b><span>partners with KPI bonus</span></div></div>
+   <div class="panel"><div class="row"><label>Search partner<input id="sq" placeholder="Name or RP code" value="${esc(st.q)}"></label><label style="flex:0 1 160px">LOB<select id="sl"><option value="all">All LOBs</option>${LOB.map(l=>`<option${st.lob===l?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="scroll"><table><thead><tr><th>Partner</th><th>LOB</th><th>BCSM</th><th class="num">Disbursed</th><th class="num">Cases</th><th class="num">Rate</th><th class="num">Payout</th></tr></thead><tbody id="tb"></tbody></table></div><div class="pager"><span id="pi"></span><button class="g" id="pv1">Previous</button><button class="g" id="nx1">Next</button></div></div>`;
+   const list=()=>PT.filter(p=>(st.lob==='all'||p.lob===st.lob)&&(!st.q||(p.n+' '+p.code).toLowerCase().includes(st.q.toLowerCase())));
+   const draw=()=>{const a=list(),pgs=Math.max(1,Math.ceil(a.length/15));st.pg=Math.min(st.pg,pgs-1);const sl=a.slice(st.pg*15,st.pg*15+15);
+    q('#tb').innerHTML=sl.map(p=>`<tr><td>${p.code} · ${p.n}</td><td>${p.lob}</td><td>${p.h.b}</td><td class="num">${L(p.dis)}</td><td class="num">${p.cases}</td><td class="num">${p.rate.toFixed(2)}%${p.bonus?' <span class="chip">KPI</span>':''}</td><td class="num">${inr(p.pay)}</td></tr>`).join('')||'<tr><td colspan="7" class="small">No partners match.</td></tr>';
+    q('#pi').textContent=a.length?(st.pg*15+1)+'–'+Math.min(a.length,st.pg*15+15)+' of '+a.length:'0 results';q('#pv1').disabled=st.pg===0;q('#nx1').disabled=st.pg>=pgs-1};
+   q('#sq').oninput=e=>{st.q=e.target.value;st.pg=0;draw()};q('#sl').onchange=e=>{st.lob=e.target.value;st.pg=0;draw()};q('#pv1').onclick=()=>{st.pg--;draw()};q('#nx1').onclick=()=>{st.pg++;draw()};draw()}},
+ hier(){if(!st.calc)return need('Run the payout first to see hierarchy-wise numbers.','run','Go to payout run');
+  B.innerHTML=`<p style="margin:0 0 14px;color:#5c6b67">Payout and achievement rolled up from partner to BCSM, RCSM and zone. Open a zone to drill down.</p>`+zn.map((z,zi)=>{const zp=PT.filter(p=>p.z===z),zh=H.filter(h=>h.z===z),rs=[...new Set(zh.map(h=>h.r))];
+   return `<details${zi===0?' open':''}><summary>Zone ${z}<span>${zp.length} partners</span><span>Disbursed ${CR(sum(zp,p=>p.dis*1e5))}</span><span>Payout ${CR(sum(zp,p=>p.pay))}</span></summary>${rs.map(r=>{const rh=zh.filter(h=>h.r===r),rp=zp.filter(p=>p.h.r===r);
+    return `<details><summary>${r}<span>${rp.length} partners</span><span>Payout ${CR(sum(rp,p=>p.pay))}</span></summary><div class="scroll"><table><thead><tr><th>BCSM</th><th class="num">Partners</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">Achievement</th><th class="num">Payout</th></tr></thead><tbody>${rh.map(h=>{const hp=PT.filter(p=>p.h===h),a=h.dis/h.tgt;return `<tr><td>${h.b}</td><td class="num">${hp.length}</td><td class="num">${L(h.tgt)}</td><td class="num">${L(Math.round(h.dis))}</td><td class="num"><span class="chip${a<1?' w':''}">${(a*100).toFixed(0)}%</span></td><td class="num">${inr(sum(hp,p=>p.pay))}</td></tr>`}).join('')}</tbody></table></div></details>`}).join('')}</details>`}).join('')},
+ log(){B.innerHTML=`<div class="panel"><h5>Activity log</h5><p class="small" style="margin:0 0 10px">Every action is recorded with who did it and when.</p><div class="scroll"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody>${LOG.map(l=>`<tr><td>${l.t}</td><td>ADMIN01</td><td><b>${l.a}</b></td><td style="white-space:normal">${esc(l.d)}</td></tr>`).join('')}</tbody></table></div></div>`},
+ partner(){if(!st.calc)return need('Run the payout first — then open any partner\'s statement here.','run','Go to payout run');const p=PT[st.sel],hist=['Aug','Sep','Oct'].map((m,i)=>{const f=.7+((p.dis*7+i*13)%40)/100;return[m+' 2026',p.dis*f,p.pay*f]});
+  B.innerHTML=`<p class="small" style="margin:0 0 12px">This is the page a partner sees when they open the link in their statement mail.</p><div class="pst"><div class="psh"><div class="logo" style="padding:0;color:#0d4f45"><i>₹</i>Payvora</div><span class="chip">Secure link · /s/${p.code}</span></div><div class="psb"><h3 style="margin:0;font-size:24px">${p.n}</h3><p class="small" style="margin:2px 0 16px">${p.code} · ${p.lob} · Zone ${p.z} · ${p.h.b}</p>
+  <div class="tiles"><div class="tile"><b>${inr(p.pay)}</b><span>payout this cycle</span></div><div class="tile"><b>${L(p.dis)}</b><span>disbursed</span></div><div class="tile"><b>${p.cases}</b><span>cases</span></div><div class="tile"><b>${p.rate.toFixed(2)}%</b><span>effective rate</span></div></div>
+  <div class="two"><div class="panel"><h5>How this payout was worked out</h5><table><tbody><tr><td>Disbursed</td><td class="num">${inr(p.dis*1e5)}</td></tr><tr><td>Slab (${p.lob} grid)</td><td class="num">${p.base.toFixed(2)}%</td></tr><tr><td>KPI bonus — ${KPI[p.lob][0]}</td><td class="num">${p.bonus?'+'+p.bonus.toFixed(2)+'%':'Not met'}</td></tr><tr><td><b>Payout</b></td><td class="num"><b>${inr(p.pay)}</b></td></tr></tbody></table></div>
+  <div class="panel"><h5>Previous cycles</h5><table><thead><tr><th>Cycle</th><th class="num">Disbursed</th><th class="num">Payout</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${h[0]}</td><td class="num">${L(Math.round(h[1]*10)/10)}</td><td class="num">${inr(h[2])}</td></tr>`).join('')}<tr><td><b>Nov 2026</b></td><td class="num">${L(p.dis)}</td><td class="num"><b>${inr(p.pay)}</b></td></tr></tbody></table></div></div>
+  <p class="small" style="margin:0">Questions about this statement? Reply to the statement mail.</p></div></div><div class="row" style="margin-top:14px"><label style="flex:0 1 320px">Show another partner<select id="psel">${PT.slice(0,60).map((x,i)=>`<option value="${i}"${i===st.sel?' selected':''}>${x.code} · ${x.n}</option>`).join('')}</select></label></div>`;
+  q('#psel').onchange=e=>{st.sel=+e.target.value;V.partner()}},
+ mail(){if(!st.calc)return need('Run the payout first, then mail the statements.','run','Go to payout run');
+  B.innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><div><b id="mc">${st.mailed} of 520 statements mailed</b><div class="small">Each partner gets their own payout details with a secure link.</div></div><button class="p" id="sa"${st.mailed===520?' disabled':''}>${st.mailed===520?'All mailed':'Send all statements'}</button></div><div class="prog"><i id="mb2" style="width:${st.mailed/5.2}%"></i></div></div>
+  <div class="two"><div class="panel"><label style="display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:10px">Search partner<input id="mq" placeholder="Name or RP code" value="${esc(st.mq)}"></label><div class="scroll"><table><thead><tr><th>Partner</th><th class="num">Payout</th><th>Status</th></tr></thead><tbody id="ml"></tbody></table></div><div class="pager"><span id="mi"></span><button class="g" id="mp">Previous</button><button class="g" id="mn">Next</button></div></div><div id="mv"></div></div>`;
+  const list=()=>PT.filter(p=>!st.mq||(p.n+' '+p.code).toLowerCase().includes(st.mq.toLowerCase()));
+  const prev=()=>{const p=PT[st.sel];q('#mv').innerHTML=`<div class="mailp"><div class="mh2"><span><b>To</b>${p.code.toLowerCase()} · registered partner email</span><span><b>Subject</b>Your payout statement — Nov 2026 cycle</span><span><b>Status</b>${p.sent?'Sent at '+p.sent:'Not sent yet'}</span></div><div class="mbody">Dear ${p.n},<p style="margin:10px 0 0">Your payout for the Nov 2026 cycle has been calculated.</p><dl><dt>Partner code</dt><dd>${p.code}</dd><dt>LOB</dt><dd>${p.lob}</dd><dt>Disbursed</dt><dd>${L(p.dis)}</dd><dt>Slab rate</dt><dd>${p.base.toFixed(2)}%</dd><dt>KPI bonus</dt><dd>${p.bonus?'+'+p.bonus.toFixed(2)+'%':'—'}</dd><dt>Payout</dt><dd>${inr(p.pay)}</dd></dl><button class="p" id="vfs">View full statement</button><p class="small" style="margin:12px 0 0">Sent by Payvora · RP channel payouts</p></div></div>`;q('#vfs').onclick=()=>go('partner')};
+  const draw=()=>{const a=list(),pgs=Math.max(1,Math.ceil(a.length/10));st.mpg=Math.min(st.mpg,pgs-1);const sl=a.slice(st.mpg*10,st.mpg*10+10);
+   q('#ml').innerHTML=sl.map(p=>{const i=PT.indexOf(p);return `<tr class="click${i===st.sel?' sel':''}" data-i="${i}" tabindex="0"><td>${p.code} · ${p.n}</td><td class="num">${inr(p.pay)}</td><td>${p.sent?'<span class="chip">Sent</span>':'<span class="chip q">Queued</span>'}</td></tr>`}).join('')||'<tr><td colspan="3" class="small">No partners match.</td></tr>';
+   q('#mi').textContent=a.length?(st.mpg*10+1)+'–'+Math.min(a.length,st.mpg*10+10)+' of '+a.length:'0 results';q('#mp').disabled=st.mpg===0;q('#mn').disabled=st.mpg>=pgs-1};
+  q('#ml').onclick=e=>{const t=e.target.closest('tr[data-i]');if(!t)return;st.sel=+t.dataset.i;draw();prev()};q('#ml').onkeydown=e=>{if(e.key==='Enter')e.target.closest('tr')?.click()};
+  q('#mq').oninput=e=>{st.mq=e.target.value;st.mpg=0;draw()};q('#mp').onclick=()=>{st.mpg--;draw()};q('#mn').onclick=()=>{st.mpg++;draw()};
+  q('#sa').onclick=function(){this.disabled=true;const t0=performance.now();const tick=()=>{const t=now();for(let k=0;k<26&&st.mailed<520;k++){PT[st.mailed].sent=t;st.mailed++}q('#mc').textContent=st.mailed+' of 520 statements mailed';q('#mb2').style.width=st.mailed/5.2+'%';draw();
+   if(st.mailed<520)lt(tick,90);else{this.textContent='All mailed';log('Statements mailed','520 partners mailed with a secure link');q('#mc').textContent='520 of 520 statements mailed in '+((performance.now()-t0)/1000).toFixed(1)+' s';prev();root.querySelector('[data-b=mail]').textContent='520/520';const ss=root.querySelector('#pvs');ss.textContent='Cycle closed';ss.className='chip'}};tick()};
+  draw();prev()}
+ };
+ signin();
+}
+
+/* ---------- ReportBot app ---------- */
+function reportbot(root){
+ const T=[],lt=(f,ms)=>T.push(setTimeout(f,ms)),ct=()=>{T.forEach(clearTimeout);T.length=0};
+ const LOBS=['Investment','Insurance','Lending','Housing Finance','Health','Digital Loans','Payments'];
+ const F=[{id:'email',n:'Email Report',wb:'ABCD_Case_Dashboard.xlsm',t:'09:30',on:true,to:LOBS},{id:'gro',n:'GRO Report',wb:'GRO_Case_Dashboard.xlsm',t:'10:00',on:true,to:LOBS.slice(0,5)}];
+ const IC={sch:['#6b4fbb','S','Schedule'],ol:['#0a64c2','O','Outlook'],fs:['#b7791f','F','Files'],xl:['#1d6f42','X','Excel'],lp:['#4b5563','↻','Loop']};
+ const steps=f=>[
+  {k:'sch',t:'Recurrence',s:'Every day at '+f.t,d:0,c:[['Repeat','Every day'],['At',f.t,'time'],['Runs on','Office laptop']],lg:['Triggered by schedule']},
+  {k:'ol',t:"Get today's report mails",s:'Outlook · mails with attachments',d:9,c:[['Mailbox','Outlook'],['Received','Today'],['Only mails with','Attachments']],lg:['Found '+(f.to.length+2)+' report mails','Downloaded resolved and transfer case dumps']},
+  {k:'fs',t:'Save attachments',s:'Dated report folder',d:6,c:[['Save to','Reports \\ today\'s date'],['Older files','Moved to archive']],lg:['Saved to Reports\\'+new Date().toLocaleDateString('en-GB').split('/').join('-')]},
+  {k:'xl',t:'Open and refresh dashboard',s:f.wb,d:52,c:[['Workbook',f.wb],['Load','Resolved and transfer case dumps'],['Refresh','All data']],lg:['Opened '+f.wb,'Loaded dumps and refreshed 14,382 rows']},
+  {k:'xl',t:'Set ToDate',s:'Latest date in the data',d:3,c:[['ToDate','Latest data date']],lg:['ToDate set to '+new Date(Date.now()-864e5).toLocaleDateString('en-GB')]},
+  {k:'xl',t:'Run dashboard macros',s:'Formatting, calculations and email · pop-ups handled',d:74,c:[['Macros','Formatting, calculations, email'],['MsgBox pop-ups','Handled automatically']],lg:['Formatting done','FTD and MTD calculations done']},
+  {k:'lp',t:'Send each LOB its report',s:f.to.length+' LOBs · Outlook',d:f.to.length*11,c:[['For each','LOB'],['Send','LOB report by Outlook']],lg:[]}];
+ const tot=f=>steps(f).reduce((t,x)=>t+x.d,0),dur=sec=>sec<60?sec+'s':Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s';
+ let s=5;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ const HIST=[];for(let d=1;d<=6;d++)F.forEach(f=>{const dt=new Date(Date.now()-d*864e5);const[h,m]=f.t.split(':');HIST.push({f:f.n,at:dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+h+':'+m,sec:tot(f)-30+Math.floor(R()*70),tr:'Schedule'})});
+ const st={v:'edit',cur:0,sel:3,running:false};
+ const NAV=[['list','My flows'],['edit','Flow editor'],['hist','Run history']];
+ root.innerHTML=`<div class="rb"><aside><div class="logo"><i></i>ReportBot</div>${NAV.map(([k,l])=>`<button class="ni" data-v="${k}">${l}</button>`).join('')}</aside><div><div class="top" id="rt"></div><div class="bd" id="rbd"></div></div></div>`;
+ const B=root.querySelector('#rbd'),TP=root.querySelector('#rt'),q=x=>root.querySelector(x);
+ root.querySelectorAll('.ni').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ function go(v,auto){if(st.running&&v!=='edit'){}ct();st.running=false;st.v=v;root.querySelectorAll('.ni').forEach(b=>b.classList.toggle('on',b.dataset.v===v));V[v](auto)}
+ const V={
+ list(){TP.innerHTML=`<div><div class="crumb">ReportBot</div><h4>My flows</h4></div>`;
+  B.innerHTML=F.map((f,i)=>{const last=HIST.find(h=>h.f===f.n);return `<div class="fcard"><div><b>${f.n}</b><span class="small">Every day at ${f.t} · ${f.wb} · ${f.to.length} LOBs</span><span class="small">Last run ${last.at} · <span class="pill">Succeeded</span> in ${dur(last.sec)}</span></div><div class="row" style="margin:0;align-items:center"><label class="sw"><input type="checkbox" data-i="${i}"${f.on?' checked':''}> ${f.on?'On':'Off'}</label><button class="g" data-e="${i}">Edit</button><button class="p" data-r="${i}">Run</button></div></div>`}).join('');
+  B.querySelectorAll('.sw input').forEach(c=>c.onchange=()=>{F[+c.dataset.i].on=c.checked;c.parentNode.lastChild.textContent=c.checked?' On':' Off'});
+  B.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{st.cur=+b.dataset.e;go('edit')});B.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.cur=+b.dataset.r;go('edit',true)})},
+ edit(auto){const f=F[st.cur],S=steps(f);
+  TP.innerHTML=`<div><div class="crumb">My flows › ${f.n}</div><h4>${f.n}</h4></div><div class="row" style="margin:0;align-items:center"><label class="sw"><input type="checkbox" id="fon"${f.on?' checked':''}> <span id="fonl">${f.on?'On · next run '+f.t:'Off'}</span></label><select id="fsel" style="width:auto">${F.map((x,i)=>`<option value="${i}"${i===st.cur?' selected':''}>${x.n}</option>`).join('')}</select><button class="p" id="trun">Test run</button></div>`;
+  B.innerHTML=`<div class="ed"><div><div class="canvas">${S.map((x,i)=>`${i?'<div class="con"></div>':''}<button class="act${i===st.sel?' sel':''}" data-i="${i}"><span class="ic" style="background:${IC[x.k][0]}">${IC[x.k][1]}</span><span class="tx"><b>${x.t}</b><small>${x.s}</small></span><span class="stt" id="st${i}">${x.k==='sch'?'Trigger':''}</span></button>`).join('')}</div>
+   <div class="log" id="lg" aria-live="polite">Press Test run to run this flow now.</div><div id="dn"></div></div><div class="cfg" id="cf"></div></div>`;
+  const cfg=()=>{const x=S[st.sel];q('#cf').innerHTML=`<h5>${x.t}</h5><div class="ap">${IC[x.k][2]} action</div>${x.c.map((c,j)=>`<label>${c[0]}<input id="c${st.sel}-${j}" value="${esc(c[1])}"${c[2]?' type="time"':''}></label>`).join('')}<p class="small" style="margin:4px 0 0">Changes here are for the demo only.</p>`};
+  cfg();B.querySelectorAll('.act').forEach(b=>b.onclick=()=>{st.sel=+b.dataset.i;B.querySelectorAll('.act').forEach(a=>a.classList.toggle('sel',a===b));cfg()});
+  q('#fsel').onchange=e=>{st.cur=+e.target.value;st.sel=3;go('edit')};
+  q('#fon').onchange=e=>{f.on=e.target.checked;q('#fonl').textContent=f.on?'On · next run '+f.t:'Off'};
+  const log=t=>{const g=q('#lg');g.textContent+='\n['+now()+'] '+t;g.scrollTop=g.scrollHeight};
+  const run=()=>{ct();st.running=true;const b=q('#trun');b.disabled=true;q('#lg').textContent='Test run of "'+f.n+'" started';q('#dn').innerHTML='';const A=[...B.querySelectorAll('.act')];A.forEach((a,i)=>{a.classList.remove('run','ok');q('#st'+i).textContent=''});let t=0;
+   S.forEach((x,i)=>{const ms=Math.max(450,x.d*16);lt(()=>{A[i].classList.add('run');q('#st'+i).textContent='Running…';log('▶ '+x.t)},t);
+    if(x.k==='lp')f.to.forEach((l,j)=>lt(()=>{log('  Mail sent → '+l+' team');q('#st'+i).textContent=(j+1)+'/'+f.to.length+' sent'},t+ms/f.to.length*(j+.6)));
+    else x.lg.forEach((l,j)=>lt(()=>log('  '+l),t+ms*(j+1)/(x.lg.length+1)));
+    t+=ms;lt(()=>{A[i].classList.remove('run');A[i].classList.add('ok');q('#st'+i).textContent=x.k==='sch'?'Done':(x.k==='lp'?f.to.length+'/'+f.to.length+' · ':'')+dur(x.d)},t);t+=120});
+   lt(()=>{const sec=tot(f);log('✔ Run succeeded in '+dur(sec));q('#dn').innerHTML=`<div class="done">Run succeeded · ${dur(sec)} of real run time, ${f.to.length} LOB reports mailed</div>`;HIST.unshift({f:f.n,at:'Today, '+now().slice(0,5),sec,tr:'Manual'});b.disabled=false;b.textContent='Run again';st.running=false},t)};
+  q('#trun').onclick=run;if(auto)run()},
+ hist(){TP.innerHTML=`<div><div class="crumb">ReportBot</div><h4>Run history</h4></div><select id="hf" style="width:auto"><option value="">All flows</option>${F.map(f=>`<option>${f.n}</option>`).join('')}</select>`;
+  B.innerHTML=`<div class="kp"><div><b id="h1"></b><span>runs shown</span></div><div><b>100%</b><span>succeeded</span></div><div><b id="h2"></b><span>average run time</span></div></div><div class="scroll"><table><thead><tr><th>Flow</th><th>Started</th><th class="num">Duration</th><th>Trigger</th><th>Status</th></tr></thead><tbody id="hb"></tbody></table></div><p class="small">Sample run history.</p>`;
+  const draw=()=>{const fv=q('#hf').value,a=HIST.filter(h=>!fv||h.f===fv);q('#h1').textContent=a.length;q('#h2').textContent=dur(Math.round(a.reduce((t,h)=>t+h.sec,0)/a.length));
+   q('#hb').innerHTML=a.map(h=>`<tr><td>${h.f}</td><td>${h.at}</td><td class="num">${dur(h.sec)}</td><td><span class="pill${h.tr==='Manual'?' m':''}">${h.tr}</span></td><td><span class="pill">Succeeded</span></td></tr>`).join('')};
+  q('#hf').onchange=draw;draw()}
+ };
+ go('edit');
+}
+
+/* ---------- visitors, contact form, admin ---------- */
+const API=''; // ← paste your Google Apps Script web app URL here (it ends with /exec)
+const ME=($('#emb')?.textContent||'').trim(); // the email shown in the Contact section
+const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let VID=ls.get('as_vid');if(!VID){VID=rid();ls.set('as_vid',VID)}
+const api=b=>fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+const SEEN=new Set();
+function track(page){if(!API||ls.get('as_admin')==='1'||SEEN.has(page))return;SEEN.add(page);let w={};try{w=JSON.parse(ls.get('as_who')||'{}')||{}}catch(e){}
+ const ua=navigator.userAgent;let ref='Direct';try{if(document.referrer)ref=new URL(document.referrer).hostname}catch(e){}
+ api({action:'visit',vid:VID,page,ref,device:/iPad|Tablet/i.test(ua)?'Tablet':/Mobi|Android|iPhone/i.test(ua)?'Phone':'Desktop',browser:/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Chrome\/|CriOS/.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Other',screen:screen.width+'×'+screen.height,lang:navigator.language||'',tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'',name:w.name||'',email:w.email||''}).catch(()=>{})}
+
+/* email menu: draft a mail or copy the address */
+{const su='Hello Aman — from your portfolio',bd='Hi Aman,\n\nI came across your portfolio and would like to talk about \n\nName:\nCompany:\nPhone:\n\nThanks,',to=encodeURIComponent(ME);
+ $('#egm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd);
+ $('#emt').href='mailto:'+to+'?subject='+encodeURIComponent(su)+'&body='+encodeURIComponent(bd);
+ $('#emb').onclick=()=>{const m=$('#emenu'),o=m.hidden;m.hidden=!o;$('#emb').setAttribute('aria-expanded',String(o))};
+ $('#ecp2').onclick=e=>{try{navigator.clipboard.writeText(ME).then(()=>e.target.textContent='Copied',()=>e.target.textContent=ME)}catch(x){e.target.textContent=ME}}}
+
+/* contact form */
+{const F=$('#cf'),S=$('#cst'),err=(id,t)=>{$('#'+id+'-e').textContent=t};
+ ['fn','fm','fx'].forEach(id=>$('#'+id).addEventListener('input',()=>err(id,'')));
+ F.addEventListener('submit',async e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fm').value.trim(),x=$('#fx').value.trim();let bad=false;
+  if(!n){err('fn','Enter your name');bad=true}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('fm','Enter a valid email');bad=true}
+  if(x.length<5){err('fx','Write a short message');bad=true}
+  if(bad)return;
+  S.className='cst';
+  if(!API){S.className='cst no';S.textContent='Messages are not switched on yet — please email '+ME;return}
+  const b=$('#fs');b.disabled=true;b.textContent='Sending…';S.textContent='';
+  try{const r=await api({action:'message',vid:VID,name:n,email:m,company:$('#fc').value.trim(),message:x,page:location.hash.slice(1)||'home',website:$('#fw').value});
+   if(!r.ok)throw new Error(r.error||'failed');ls.set('as_who',JSON.stringify({name:n,email:m}));F.reset();S.className='cst ok';S.textContent='Message sent. I\'ll reply to '+m+' soon.'}
+  catch(x2){S.className='cst no';S.textContent='Could not send right now. Please email me at '+ME}
+  b.disabled=false;b.textContent='Send message'})}
+
+/* hidden admin: tap the AS logo 5 times quickly, or open #admin */
+{let n=0,t=0;$('nav .me').addEventListener('click',()=>{const k=Date.now();n=k-t<700?n+1:1;t=k;if(n>=5){n=0;setTimeout(()=>{location.hash='admin'},0)}})}
+let AK=null,AD=null;
+const fdt=s=>{const d=new Date(s);return isNaN(d)?String(s):d.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+function adminView(){const A=$('#adm');if(AK&&AD){renderAdmin();return}
+ A.innerHTML=`<form class="alog" id="alf"><div class="av">AS</div><h2 style="font-size:28px;margin:0">Admin panel</h2><p style="margin:0;color:var(--mute)">Visitors and messages for your portfolio.</p><label>Password<input type="password" id="apw" autocomplete="current-password"></label><button id="alb" style="justify-content:center">Open admin panel</button><p class="err" id="aer" aria-live="polite"></p><a href="#top" class="small">Back to the website</a></form>`;
+ $('#alf').onsubmit=async e=>{e.preventDefault();const pw=$('#apw').value,E=$('#aer');if(!pw){E.textContent='Enter the password';return}
+  if(!API){E.textContent='The backend is not connected yet. Paste your Apps Script URL into API in the page script.';return}
+  const b=$('#alb');b.disabled=true;b.textContent='Checking…';E.textContent='';
+  try{const r=await api({action:'admin',key:pw});if(!r.ok){E.textContent=r.error==='locked'?'Too many wrong tries. Wait 15 minutes.':'Wrong password.';b.disabled=false;b.textContent='Open admin panel';return}
+   AK=pw;AD=r;ls.set('as_admin','1');renderAdmin()}catch(x){E.textContent='Could not reach the backend. Check the Apps Script URL.';b.disabled=false;b.textContent='Open admin panel'}};
+ $('#apw').focus()}
+async function refreshAdmin(){try{const r=await api({action:'admin',key:AK});if(r.ok){AD=r;renderAdmin()}}catch(e){}}
+function renderAdmin(){const A=$('#adm'),V=AD.visits||[],M=(AD.messages||[]).slice().reverse();
+ const today=new Date().toDateString(),uniq=new Set(V.map(v=>v.vid)),unread=M.filter(m=>!m.read).length;
+ const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return d});const dc=days.map(d=>V.filter(v=>new Date(v.time).toDateString()===d.toDateString()).length),dmx=Math.max(1,...dc);
+ const top=(f,n=6)=>{const c={};V.forEach(v=>{const k=f(v)||'—';c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)};
+ const bars=a=>{const mx=Math.max(1,...a.map(x=>x[1]));return a.length?`<div class="bars">${a.map(([k,v])=>`<div class="bar" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 40px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span><i style="width:${v/mx*100}%"></i><span class="num">${v}</span></div>`).join('')}</div>`:'<p class="small">No visits yet.</p>'};
+ const names={};V.forEach(v=>{if(v.name)names[v.vid]={name:v.name,email:v.email}});M.forEach(m=>{names[m.vid]={name:m.name,email:m.email}});
+ const people=[...uniq].map(id=>{const vs=V.filter(v=>v.vid===id),l=vs[vs.length-1];return{id,who:names[id],n:vs.length,last:l.time,pages:[...new Set(vs.map(v=>v.page))],dev:l.device+' · '+l.browser,ref:vs[0].ref,tz:l.tz}}).sort((a,b)=>new Date(b.last)-new Date(a.last));
+ const rs='Re: your message on my portfolio';
+ A.innerHTML=`<div class="ahead"><div><h1>Admin panel</h1><p class="small" style="margin:6px 0 0">Updated ${fdt(new Date())} · your own visits from this browser are not counted</p></div><div class="row" style="margin:0"><button class="ghost" id="arf">Refresh</button><button class="ghost" id="alo">Log out</button></div></div>
+ <div class="akp"><div><b>${V.length}</b><span>page views</span></div><div><b>${uniq.size}</b><span>unique visitors</span></div><div><b>${V.filter(v=>new Date(v.time).toDateString()===today).length}</b><span>views today</span></div><div><b>${Object.keys(names).length}</b><span>visitors with name and email</span></div><div><b>${M.length}</b><span>messages · ${unread} new</span></div></div>
+ <h2 style="font-size:28px;margin-bottom:14px">Messages</h2><div>${M.map(m=>`<div class="amsg${m.read?'':' new'}"><div class="mt2"><b>${esc(m.name)}</b>${m.read?'':'<span class="anew">New</span>'}<span class="small">${esc(m.email)}${m.company?' · '+esc(m.company):''} · ${fdt(m.time)} · from ${esc(m.page)}</span></div><p class="tx">${esc(m.message)}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.email)}&su=${encodeURIComponent(rs)}&body=${encodeURIComponent('Hi '+m.name+',\n\nThanks for your message.\n\n\n— Aman\n\n> '+String(m.message).split('\n').join('\n> '))}">Reply in Gmail</a><a class="btn ghost" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(rs)}">Reply in mail app</a>${m.read?'':`<button class="ghost" data-r="${+m.row}">Mark as read</button>`}</div></div>`).join('')||'<p class="small">No messages yet.</p>'}</div>
+ <div class="agrid" style="margin-top:26px"><div class="abox"><h3>Views, last 14 days</h3><div class="days">${dc.map(c=>`<div><span>${c||''}</span><i style="height:${c/dmx*85}%"></i></div>`).join('')}</div><div class="dlbl">${days.map((d,i)=>`<span>${i%2?'':d.getDate()}</span>`).join('')}</div></div>
+ <div class="abox"><h3>Most viewed pages</h3>${bars(top(v=>v.page))}</div><div class="abox"><h3>Where visitors came from</h3>${bars(top(v=>v.ref))}</div><div class="abox"><h3>Devices</h3>${bars(top(v=>v.device+' · '+v.browser))}</div></div>
+ <div class="row" style="justify-content:space-between;align-items:end"><h2 style="font-size:28px;margin:0">Visitors</h2><label style="flex:0 1 300px;display:grid;gap:4px;font-weight:600;font-size:14px">Search<input id="avq" placeholder="Name, email, page or device"></label></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Visitor</th><th>Last seen</th><th class="num">Views</th><th>Pages</th><th>Device</th><th>Came from</th><th>Time zone</th></tr></thead><tbody id="avt"></tbody></table></div>
+ <p class="small">Names and emails appear for visitors who sent you a message. Everyone else shows as an anonymous ID — browsers don't share who someone is.</p>`;
+ const dv=()=>{const qq=$('#avq').value.toLowerCase();$('#avt').innerHTML=people.filter(p=>!qq||JSON.stringify(p).toLowerCase().includes(qq)).map(p=>`<tr><td>${p.who?`<b>${esc(p.who.name)}</b><br><span class="small">${esc(p.who.email)}</span>`:`<span class="small">Visitor ${esc(String(p.id).slice(0,6))}</span>`}</td><td>${fdt(p.last)}</td><td class="num">${p.n}</td><td style="white-space:normal">${p.pages.map(esc).join(', ')}</td><td>${esc(p.dev)}</td><td>${esc(p.ref)}</td><td>${esc(p.tz)}</td></tr>`).join('')||'<tr><td colspan="7" class="small">No visitors yet.</td></tr>'};
+ $('#avq').oninput=dv;dv();
+ $('#arf').onclick=refreshAdmin;$('#alo').onclick=()=>{AK=null;AD=null;location.hash='top'};
+ A.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api({action:'read',key:AK,row:+b.dataset.r});refreshAdmin()}catch(e){b.disabled=false}})}
+
+/* ---------- router ---------- */
+const VW={home:$('#home'),payvora:$('#v-payvora'),reportbot:$('#v-reportbot'),page:$('#v-page'),admin:$('#v-admin')},BOOT={},AL={eng:'payout-engine',rp:'rp-dashboard',tij:'tijori',dna:'cancer-detection',pay:'payvora',bot:'reportbot'};
+function route(){let h=location.hash.slice(1);if(AL[h]){location.replace('#'+AL[h]);return}
+ const v=h==='admin'?'admin':(h==='payvora'||h==='reportbot')?h:PG[h]?'page':'home';
+ for(const k in VW)VW[k].hidden=k!==v;
+ if(v==='admin'){window.scrollTo(0,0);document.title='Admin · Aman Sande';adminView();return}
+ if(v==='page'){clearT();VW.page.innerHTML=pageHTML(h);PG[h].app($('#app-x'));window.scrollTo(0,0);track(PG[h].t);document.title=PG[h].t+' · Aman Sande';return}
+ if(v!=='home'){if(!BOOT[v]){BOOT[v]=1;(v==='payvora'?payvora:reportbot)($('#app-'+v))}window.scrollTo(0,0);track(NAMES[v]);document.title=NAMES[v]+' · Aman Sande';return}
+ VW.page.innerHTML='';document.title='Aman Sande portfolio';track('Home');
+ if(h&&h!=='top'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
